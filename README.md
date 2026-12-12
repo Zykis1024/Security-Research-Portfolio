@@ -39,7 +39,7 @@
 
 ## 其他四项公开案例
 
-这四项分别涉及 amazing_print 和 RubyLLM。下文按能否核实本人的公开贡献分组。
+这四项涉及 amazing_print 和 RubyLLM，按个人贡献的证据来源分组。
 
 ### 已发布个人技术说明 · B
 
@@ -48,9 +48,9 @@
 - **[CVE-2026-67991][cve91]** · RubyLLM 名称规范化中的正则表达式拒绝服务（ReDoS）。\
   [中文报告](cases/CVE-2026-67991.zh-CN.md) · [English](cases/CVE-2026-67991.md) · [个人 Gist][gist91]
 
-### 个人贡献待确认 · 未分级
+### 参与团队研究 · C（本人确认）
 
-两项均按公开案例收录。正文为中文，附英文归属说明。
+以下两项研究中，我都参与了原始研究、技术分析、验证、报告撰写和 CVE 申请。分工依据本人陈述，公开记录无法独立核实。两篇案例均为中文，附英文贡献说明。
 
 - [CVE-2026-67987](cases/CVE-2026-67987.md) · RubyLLM 对话响应解析中的 ReDoS
 - [CVE-2026-67989](cases/CVE-2026-67989.md) · RubyLLM 模型能力匹配中的 ReDoS
@@ -71,7 +71,7 @@
 ## 研究方法与贡献边界
 
 - [漏洞分析](methodology/vulnerability-analysis.md) · 对照公告、修复提交与发布标签，区分公开事实、技术推断与实际运行结果。
-- [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料。独立发现和具体分工需要另行举证。
+- [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料，**C** 记录团队研究中的具体分工。个人公开证据仅统计 A、B 两类，按 CVE 编号去重。
 - [AI 辅助分析](methodology/ai-assisted-analysis.md) · AI 用于整理问题，技术结论和贡献归属由我对照原始材料复核。
 
 ## 内容许可

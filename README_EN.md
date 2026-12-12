@@ -39,7 +39,7 @@ Section 10 of each report lists the maintainers’ scores and vectors separately
 
 ## Four additional public cases
 
-These cases cover amazing_print and RubyLLM. They are grouped by the public evidence available for my contribution.
+These cases cover amazing_print and RubyLLM. They are grouped by the source of evidence for my contribution.
 
 ### Technical notes I published · B
 
@@ -48,9 +48,9 @@ These cases cover amazing_print and RubyLLM. They are grouped by the public evid
 - **[CVE-2026-67991][cve91]** · Regular expression denial of service (ReDoS) in RubyLLM name normalization.\
   [English report](cases/CVE-2026-67991.md) · [简体中文](cases/CVE-2026-67991.zh-CN.md) · [Public Gist][gist91]
 
-### Contribution attribution pending verification · Ungraded
+### Team research · C (self-reported)
 
-Both entries are public case studies. Each has a Chinese text and a short English attribution statement.
+For both cases, I contributed to the original research, technical analysis, verification, report writing and CVE requests. This account of my work cannot be independently verified from public records. Each case is in Chinese with a short English contribution statement.
 
 - [CVE-2026-67987](cases/CVE-2026-67987.md) · ReDoS in RubyLLM response parsing
 - [CVE-2026-67989](cases/CVE-2026-67989.md) · ReDoS in RubyLLM model capability matching
@@ -71,7 +71,7 @@ Both acceptance events display `Oct 7` in the screenshots. The [evidence registe
 ## Research methods and attribution
 
 - [Vulnerability analysis](methodology/vulnerability-analysis.md) compares advisories, patches and release tags to separate documented facts, technical inferences and observed results.
-- [Evidence validation](methodology/evidence-validation.md) distinguishes project Reporter credit (**A**) from a public note I published (**B**). Independent discovery and the division of work require separate evidence.
+- [Evidence validation](methodology/evidence-validation.md) distinguishes project Reporter credit (**A**), a public note I published (**B**) and my role in team research (**C**). The public evidence count includes only A and B, counted once per CVE.
 - [AI-assisted analysis](methodology/ai-assisted-analysis.md) helps me organize questions. I check technical conclusions and attribution against the original material.
 
 The methods, evidence register and source index are in Chinese.
