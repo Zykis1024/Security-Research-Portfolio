@@ -1,0 +1,134 @@
+# 原始公开来源 · Public sources
+
+[中文首页](README.md) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md)
+
+按编号查阅原始资料。下表将 GitHub 全局公告与项目维护者发布的公告分列。查证 Reporter 身份时，请查看项目公告的 **Credits**。查证 Gist 引用时，请在 JSON 的 `containers.cna.references` 中查找原文链接。
+
+## CVE、公告与个人原文
+
+| CVE 与原始数据 | GitHub 全局库 · Unreviewed | 项目署名与个人材料 |
+| --- | --- | --- |
+| [CVE-2026-67990][cve90] · [JSON][json90] | [GHSA-q9r6-h8cx-q7qp][db90] | Reporter · [GHSA-q3r2-rf24-9rj7][report90] · [Gist][gist90] |
+| [CVE-2026-67993][cve93] · [JSON][json93] | [GHSA-87h2-rxqx-gq78][db93] | Reporter · [GHSA-28vc-xxc6-jprh][report93] · 未见 Gist |
+| [CVE-2026-67986][cve86] · [JSON][json86] | [GHSA-4fc2-r6x5-wm8p][db86] | 未见对应署名 · [Gist][gist86] |
+| [CVE-2026-67991][cve91] · [JSON][json91] | [GHSA-42r3-x6vx-x49x][db91] | 未见对应署名 · [Gist][gist91] |
+| [CVE-2026-67987][cve87] · [JSON][json87] | [GHSA-5m38-526f-3498][db87] | 未见对应署名 · 未见 Gist |
+| [CVE-2026-67989][cve89] · [JSON][json89] | [GHSA-57hg-jgw4-wcqw][db89] | 未见对应署名 · 未见 Gist |
+
+[个人公开 Gist 目录][gists]收录三篇原文。“未见”指本次核验未找到对应材料。接受署名的时间线截图仅用于核验，详见[登记表](EVIDENCE-REGISTER.md)。
+
+## Upright
+
+[项目仓库][up] · [0.4.0 项目说明][intro] · [版本发布][uprelease] · [变更日志][upchange]
+
+| 案例 | 修复提交 | 0.4.0 发布代码 | 上游测试 |
+|---|---|---|---|
+| [67990](advisories/CVE-2026-67990.zh-CN.md) | [af938dd][fix90] | [代理认证][proxy] | [代理回归测试][proxytests] |
+| [67993](advisories/CVE-2026-67993.zh-CN.md) | [69d8937][fix93] | [会话控制器][login] · [登录表单][form] · [安装模板][template] | [登录回归测试][logintests] |
+
+## RubyLLM
+
+[项目仓库][ruby] · [项目公告目录][rubyadv] · [2.0.0.rc1][rc] · [2.0.0][stable]
+
+| 案例 | 上游提交 | RubySec 版本记录 |
+|---|---|---|
+| [67987 · 响应解析](cases/CVE-2026-67987.md) | [5e88411][fix87] | [67987][ruby87] |
+| [67989 · 能力匹配](cases/CVE-2026-67989.md) | [dd3c848][fix89] | [67989][ruby89] |
+| [67991 · 名称规范化](cases/CVE-2026-67991.md) | [9d75b03][fix91] | [67991][ruby91] |
+
+### 67987 与 67989 的归属核验
+
+| 待核事实 | 公开来源及用途 |
+|---|---|
+| 哪条记录对应哪项功能 | [67987 的 CNA 描述和引用][json87]对应对话响应解析，[67989 的 CNA 描述和引用][json89]对应 Mistral 模型能力匹配。两者都以 [fa6f279][snapshot] 定位快照。 |
+| 外部评分和版本 | [67987 全局条目][db87]与[67989 全局条目][db89]用于核对 CVSS、CWE 及审核状态。版本边界按上表各自的 RubySec 字段推导。[发布记录][releases]和标签历史用于确认候选版与正式版包含修复。 |
+| 个人公开署名和文档 | 2026-12-12 分别核对[项目公告目录][rubyadv]、[个人公开 Gist][gists]及两个编号的 CNA 引用。均未查到对应的本人 Reporter 署名或个人 Gist。 |
+
+### CVE-2026-67991 · [中文报告](cases/CVE-2026-67991.zh-CN.md) / [English](cases/CVE-2026-67991.md)
+
+| 核验目的 | 原始资料 |
+|---|---|
+| 发布状态、个人公开材料与外部评分 | [CVE 页面][cve91] · [CNA 引用与 CISA-ADP 评分][json91] · [原始 Gist][gist91] · [全局公告][db91] |
+| 项目用途与辅助方法历史 | [项目说明][readme91] · [17a0ec4 抽取既有逻辑][extract] · [fa6f279 的提交差异][rev91] · [该快照下的原始实现][srcfile91] |
+| 修复内容、命名语义与性能回归的测试范围 | [9d75b03 完整差异][fix91] · [修复后实现][fixed91] · [上游测试][test91] |
+| 对照数据库版本边界、发布时间和发布代码 | [RubySec][ruby91] · [候选版发布][rc] / [源码][tag0] · [正式版发布][stable] / [源码][tag1] |
+
+## amazing_print
+
+[项目仓库][amazing] · [项目公告目录][amadv] · [变更日志][amchange]
+
+### CVE-2026-67986 · [中文报告](cases/CVE-2026-67986.zh-CN.md) / [English](cases/CVE-2026-67986.md)
+
+| 核验目的 | 原始资料 |
+|---|---|
+| 发布状态、个人公开材料与外部评分 | [CVE 页面][cve86] · [CNA 引用与 CISA-ADP 评分][json86] · [原始 Gist][gist86] · [全局公告][db86] |
+| 项目用途、组件职责与预期功能 | [项目说明][readme86] · [方法数组实现][srcfile86] · [既有功能测试][test86] |
+| 区分快照与具体变更 | [2010 年早期实现][hist1] · [2011 年模式处理调整][hist2] · [dc890df 的工作流变更][rev86] |
+| 受影响版本与修复状态 | [项目公告目录][amadv] · [变更日志][amchange] · [全局条目][db86]。尚未核实完整版本范围、修复提交或首个修复版本。 |
+
+[cve90]: https://www.cve.org/CVERecord?id=CVE-2026-67990
+[json90]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67990.json
+[db90]: https://github.com/advisories/GHSA-q9r6-h8cx-q7qp
+[report90]: https://github.com/basecamp/upright/security/advisories/GHSA-q3r2-rf24-9rj7
+[gist90]: https://gist.github.com/Zykis1024/cec690012eecac53f408e78d2b569f06
+[cve93]: https://www.cve.org/CVERecord?id=CVE-2026-67993
+[json93]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67993.json
+[db93]: https://github.com/advisories/GHSA-87h2-rxqx-gq78
+[report93]: https://github.com/basecamp/upright/security/advisories/GHSA-28vc-xxc6-jprh
+[cve86]: https://www.cve.org/CVERecord?id=CVE-2026-67986
+[json86]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67986.json
+[db86]: https://github.com/advisories/GHSA-4fc2-r6x5-wm8p
+[gist86]: https://gist.github.com/Zykis1024/21b13ddabf1a7d9707fd573518cefa71
+[cve91]: https://www.cve.org/CVERecord?id=CVE-2026-67991
+[json91]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67991.json
+[db91]: https://github.com/advisories/GHSA-42r3-x6vx-x49x
+[gist91]: https://gist.github.com/Zykis1024/9f2d68fa3fd4e3a0ab83063bbe61a8e2
+[cve87]: https://www.cve.org/CVERecord?id=CVE-2026-67987
+[json87]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67987.json
+[db87]: https://github.com/advisories/GHSA-5m38-526f-3498
+[cve89]: https://www.cve.org/CVERecord?id=CVE-2026-67989
+[json89]: https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/67xxx/CVE-2026-67989.json
+[db89]: https://github.com/advisories/GHSA-57hg-jgw4-wcqw
+[gists]: https://gist.github.com/Zykis1024
+[up]: https://github.com/basecamp/upright
+[intro]: https://github.com/basecamp/upright/blob/v0.4.0/README.md
+[uprelease]: https://github.com/basecamp/upright/releases/tag/v0.4.0
+[upchange]: https://github.com/basecamp/upright/blob/v0.4.0/CHANGELOG.md
+[fix90]: https://github.com/basecamp/upright/commit/af938dd148c3fa8d148c51fb664f4e34e6a8ef42
+[proxy]: https://github.com/basecamp/upright/blob/v0.4.0/app/controllers/concerns/upright/proxy_authentication.rb
+[proxytests]: https://github.com/basecamp/upright/blob/v0.4.0/test/integration/proxy_csrf_test.rb
+[fix93]: https://github.com/basecamp/upright/commit/69d8937f1c278ede6c77f1a51faa1355ac975e4c
+[login]: https://github.com/basecamp/upright/blob/v0.4.0/app/controllers/upright/sessions_controller.rb
+[form]: https://github.com/basecamp/upright/blob/v0.4.0/app/views/upright/sessions/new.html.erb
+[template]: https://github.com/basecamp/upright/blob/v0.4.0/lib/generators/upright/install/templates/omniauth.rb
+[logintests]: https://github.com/basecamp/upright/blob/v0.4.0/test/integration/login_csrf_test.rb
+[ruby]: https://github.com/crmne/ruby_llm
+[rubyadv]: https://github.com/crmne/ruby_llm/security/advisories
+[rc]: https://github.com/crmne/ruby_llm/releases/tag/v2.0.0.rc1
+[stable]: https://github.com/crmne/ruby_llm/releases/tag/v2.0.0
+[fix87]: https://github.com/crmne/ruby_llm/commit/5e88411f171721b381853fa77d254e266dcf6ad8
+[ruby87]: https://github.com/rubysec/ruby-advisory-db/blob/master/gems/ruby_llm/CVE-2026-67987.yml
+[fix89]: https://github.com/crmne/ruby_llm/commit/dd3c84812598def03d4aff77b5447c41d8f5c34e
+[ruby89]: https://github.com/rubysec/ruby-advisory-db/blob/master/gems/ruby_llm/CVE-2026-67989.yml
+[fix91]: https://github.com/crmne/ruby_llm/commit/9d75b033d7d00c4e1baa9b0afb4828faa8bd6602
+[ruby91]: https://github.com/rubysec/ruby-advisory-db/blob/master/gems/ruby_llm/CVE-2026-67991.yml
+[amazing]: https://github.com/amazing-print/amazing_print
+[amadv]: https://github.com/amazing-print/amazing_print/security/advisories
+[amchange]: https://github.com/amazing-print/amazing_print/blob/main/CHANGELOG.md
+
+[readme91]: https://github.com/crmne/ruby_llm/blob/fa6f279847d6d7027814539d9c0dfc3bbdfd2a83/README.md
+[extract]: https://github.com/crmne/ruby_llm/commit/17a0ec4f01c2ac1186599551b9ba0c13fad54334
+[rev91]: https://github.com/crmne/ruby_llm/commit/fa6f279847d6d7027814539d9c0dfc3bbdfd2a83
+[srcfile91]: https://github.com/crmne/ruby_llm/blob/fa6f279847d6d7027814539d9c0dfc3bbdfd2a83/lib/ruby_llm/utils.rb#L11-L16
+[fixed91]: https://github.com/crmne/ruby_llm/blob/9d75b033d7d00c4e1baa9b0afb4828faa8bd6602/lib/ruby_llm/utils.rb#L5-L16
+[test91]: https://github.com/crmne/ruby_llm/blob/9d75b033d7d00c4e1baa9b0afb4828faa8bd6602/spec/ruby_llm/utils_spec.rb#L20-L33
+[tag0]: https://github.com/crmne/ruby_llm/blob/v2.0.0.rc1/lib/ruby_llm/support/utils.rb#L3-L29
+[tag1]: https://github.com/crmne/ruby_llm/blob/v2.0.0/lib/ruby_llm/support/utils.rb#L3-L29
+[readme86]: https://github.com/amazing-print/amazing_print/blob/dc890dfafdf07088ea901df53c19c2710e5c5234/README.md
+[srcfile86]: https://github.com/amazing-print/amazing_print/blob/dc890dfafdf07088ea901df53c19c2710e5c5234/lib/amazing_print/core_ext/awesome_method_array.rb#L30-L83
+[test86]: https://github.com/amazing-print/amazing_print/blob/dc890dfafdf07088ea901df53c19c2710e5c5234/spec/methods_spec.rb#L405-L461
+[hist1]: https://github.com/amazing-print/amazing_print/commit/d401b1471d26f9468734fc9645b0e26e97682e6d
+[hist2]: https://github.com/amazing-print/amazing_print/commit/437810bff542a8e103637e9cdeb1a02f39e436a5
+[rev86]: https://github.com/amazing-print/amazing_print/commit/dc890dfafdf07088ea901df53c19c2710e5c5234
+[snapshot]: https://github.com/crmne/ruby_llm/commit/fa6f279847d6d7027814539d9c0dfc3bbdfd2a83
+[releases]: https://github.com/crmne/ruby_llm/releases
