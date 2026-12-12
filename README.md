@@ -74,6 +74,12 @@
 - [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料。独立发现和具体分工需要另行举证。
 - [AI 辅助分析](methodology/ai-assisted-analysis.md) · AI 用于整理问题，技术结论和贡献归属由我对照原始材料复核。
 
+## 内容许可
+
+Yankun Zhang（@Zykis1024）的原创正文和自制 Mermaid 图示采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。你可以转载、改编和商用。使用时请注明作者与[作品来源](https://github.com/Zykis1024/Security-Research-Portfolio)，附上许可链接，并标明所做的修改。
+
+第三方引文、代码摘录及外部链接所指材料保留各自的权利与许可。详见[许可全文](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.md)。
+
 [report90]: https://github.com/basecamp/upright/security/advisories/GHSA-q3r2-rf24-9rj7
 [report93]: https://github.com/basecamp/upright/security/advisories/GHSA-28vc-xxc6-jprh
 [gists]: https://gist.github.com/Zykis1024

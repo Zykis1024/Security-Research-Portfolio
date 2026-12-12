@@ -76,6 +76,12 @@ Both acceptance events display `Oct 7` in the screenshots. The [evidence registe
 
 The methods, evidence register and source index are in Chinese.
 
+## License
+
+Original text and Mermaid diagrams by Yankun Zhang (@Zykis1024) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including for commercial use. Credit the author, link to the [source](https://github.com/Zykis1024/Security-Research-Portfolio) and the license, and indicate any changes.
+
+Third-party quotations, code excerpts and linked materials retain their respective terms. See the [full license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
 [report90]: https://github.com/basecamp/upright/security/advisories/GHSA-q3r2-rf24-9rj7
 [report93]: https://github.com/basecamp/upright/security/advisories/GHSA-28vc-xxc6-jprh
 [gists]: https://gist.github.com/Zykis1024
