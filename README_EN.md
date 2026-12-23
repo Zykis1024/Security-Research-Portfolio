@@ -1,19 +1,23 @@
 # Security Research Portfolio
 
-[简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
+**Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**Yankun Zhang (@Zykis1024)** · Master’s student, School of Cyberspace Security, Beijing University of Posts and Telecommunications (BUPT)
+**2 accepted Reporter credits** · **[3 public Gists][gists] cited by CVE records** · **6 documented CVEs**
 
-I study application security in open-source software through source code analysis, vulnerability verification and AI-assisted research.
+| CVE · Report | Project | Vulnerability type | CVSS v3.1 | My contribution |
+|---|---|---|---|---|
+| [CVE-2026-67990](advisories/CVE-2026-67990.md) | Upright | CSRF in monitoring proxies | [Low 3.1][report90] | **[Reporter][report90]** + [Gist][gist90] |
+| [CVE-2026-67993](advisories/CVE-2026-67993.md) | Upright | Login CSRF | [Low 3.1][report93] | **[Reporter][report93]** |
+| [CVE-2026-67986](cases/CVE-2026-67986.md) | amazing_print | Ruby code injection | [High 8.4][db86] | [Public Gist][gist86] |
+| [CVE-2026-67991](cases/CVE-2026-67991.md) | RubyLLM | ReDoS in name normalization | [High 7.5][db91] | [Public Gist][gist91] |
+| [CVE-2026-67987](cases/CVE-2026-67987.md) | RubyLLM | ReDoS in response parsing | [High 7.5][db87] | Team research¹ |
+| [CVE-2026-67989](cases/CVE-2026-67989.md) | RubyLLM | ReDoS in model matching | [High 7.5][db89] | Team research¹ |
 
-| Public record | Count | Evidence |
-|---|---:|---|
-| Accepted Reporter credits | **2** | [Proxies][report90] · [Sign-in][report93] |
-| Public Gists I published | **3** | [Gist index][gists] |
-| CVEs citing my Gists directly | **3** | [67986][json86] · [67990][json90] · [67991][json91] |
-| Documented CVEs | **6** | [Case register](EVIDENCE-REGISTER.md) |
+¹ **4 distinct CVEs** have public evidence of my contribution. CVE-2026-67990 has both a credit and a Gist. My role in the remaining two cases is self-reported.
 
-**4** distinct CVEs have a Reporter credit in my name or a Gist I published. The counts overlap. 67990 has both, and the citations refer to the same three Gists.
+![All 6 CVEs by severity and type. High 4, moderate 0, low 2. ReDoS 3, CSRF 2, code injection 1.](assets/cve-overview.en.svg)
+
+**Scoring** · Both Reporter cases use the Upright maintainers’ ratings. The other four use the GitHub Advisory Database. Its separate records rate [67990 at 5.4 (Moderate)][db90] and [67993 at 8.8 (High)][db93]. Each CVE counts once.
 
 ## Featured Reporter Contributions
 
@@ -43,6 +47,8 @@ These cases cover amazing_print and RubyLLM. They are grouped by the source of e
 
 ### Technical notes I published · B
 
+Three CVE records link directly to my Gists. [67986][json86], [67990][json90] and [67991][json91] each list the corresponding note in their references.
+
 - **[CVE-2026-67986][cve86]** · Ruby code injection in amazing_print. The patched version remains unconfirmed.\
   [English report](cases/CVE-2026-67986.md) · [简体中文](cases/CVE-2026-67986.zh-CN.md) · [Public Gist][gist86]
 - **[CVE-2026-67991][cve91]** · Regular expression denial of service (ReDoS) in RubyLLM name normalization.\
@@ -70,6 +76,8 @@ Both acceptance events display `Oct 7` in the screenshots. The [evidence registe
 
 ## Research methods and attribution
 
+I am a master’s student at the School of Cyberspace Security, Beijing University of Posts and Telecommunications (BUPT). I study application security in open-source software through code review and vulnerability verification.
+
 - [Vulnerability analysis](methodology/vulnerability-analysis.md) compares advisories, patches and release tags to separate documented facts, technical inferences and observed results.
 - [Evidence validation](methodology/evidence-validation.md) distinguishes project Reporter credit (**A**), a public note I published (**B**) and my role in team research (**C**). The public evidence count includes only A and B, counted once per CVE.
 - [AI-assisted analysis](methodology/ai-assisted-analysis.md) helps me organize questions. I check technical conclusions and attribution against the original material.
@@ -78,7 +86,7 @@ The methods, evidence register and source index are in Chinese.
 
 ## License
 
-Original text and Mermaid diagrams by Yankun Zhang (@Zykis1024) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including for commercial use. Credit the author, link to the [source](https://github.com/Zykis1024/Security-Research-Portfolio) and the license, and indicate any changes.
+Original text and diagrams by Yankun Zhang (@Zykis1024) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may share and adapt them, including for commercial use. Credit the author, link to the [source](https://github.com/Zykis1024/Security-Research-Portfolio) and the license, and indicate any changes.
 
 Third-party quotations, code excerpts and linked materials retain their respective terms. See the [full license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
@@ -104,3 +112,9 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [stable]: https://github.com/crmne/ruby_llm/releases/tag/v2.0.0
 [cve87]: https://www.cve.org/CVERecord?id=CVE-2026-67987
 [cve89]: https://www.cve.org/CVERecord?id=CVE-2026-67989
+[db86]: https://github.com/advisories/GHSA-4fc2-r6x5-wm8p
+[db87]: https://github.com/advisories/GHSA-5m38-526f-3498
+[db89]: https://github.com/advisories/GHSA-57hg-jgw4-wcqw
+[db90]: https://github.com/advisories/GHSA-q9r6-h8cx-q7qp
+[db91]: https://github.com/advisories/GHSA-42r3-x6vx-x49x
+[db93]: https://github.com/advisories/GHSA-87h2-rxqx-gq78

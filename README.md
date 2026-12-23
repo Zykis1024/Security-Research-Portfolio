@@ -1,19 +1,23 @@
 # 开源安全研究作品集
 
-[English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
+**Yankun Zhang**（[@Zykis1024](https://github.com/Zykis1024)） · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**Yankun Zhang（@Zykis1024）** · 北京邮电大学网络空间安全学院硕士研究生
+**2 项已接受的 Reporter 署名** · **[3 篇个人 Gist][gists] 获 CVE 记录引用** · **6 项公开 CVE 案例**
 
-我研究开源软件的应用安全，关注源代码分析、漏洞验证和 AI 辅助研究。
+| CVE · 技术报告 | 项目 | 漏洞类型 | CVSS v3.1 | 我的贡献 |
+|---|---|---|---|---|
+| [CVE-2026-67990](advisories/CVE-2026-67990.zh-CN.md) | Upright | 监控代理 CSRF | [低危 3.1][report90] | **[Reporter][report90]** + [Gist][gist90] |
+| [CVE-2026-67993](advisories/CVE-2026-67993.zh-CN.md) | Upright | 登录 CSRF | [低危 3.1][report93] | **[Reporter][report93]** |
+| [CVE-2026-67986](cases/CVE-2026-67986.zh-CN.md) | amazing_print | Ruby 代码注入 | [高危 8.4][db86] | [个人 Gist][gist86] |
+| [CVE-2026-67991](cases/CVE-2026-67991.zh-CN.md) | RubyLLM | 名称规范化 ReDoS | [高危 7.5][db91] | [个人 Gist][gist91] |
+| [CVE-2026-67987](cases/CVE-2026-67987.md) | RubyLLM | 对话响应解析 ReDoS | [高危 7.5][db87] | 团队研究¹ |
+| [CVE-2026-67989](cases/CVE-2026-67989.md) | RubyLLM | 模型能力匹配 ReDoS | [高危 7.5][db89] | 团队研究¹ |
 
-| 公开记录 | 数量 | 核验入口 |
-|---|---:|---|
-| 已接受的 Reporter 署名 | **2** | [代理][report90] · [登录][report93] |
-| 个人公开 Gist | **3** | [原文目录][gists] |
-| 直接引用本人 Gist 的 CVE | **3** | [67986][json86] · [67990][json90] · [67991][json91] |
-| 收录的公开 CVE | **6** | [逐项核验](EVIDENCE-REGISTER.md) |
+¹ 按编号去重，**4 项 CVE 有个人公开证据**。67990 同时有署名和 Gist。另 2 项团队研究的分工依据本人陈述，公开资料无法独立核实。
 
-按编号去重，**4** 项有个人公开证据。67990 同时有署名和 Gist，三条引用也对应这三篇 Gist，各行不能相加。
+![全部 6 项 CVE 的风险与类型分布。高危 4 项，中危 0 项，低危 2 项。ReDoS 3 项，CSRF 2 项，代码注入 1 项。](assets/cve-overview.zh-CN.svg)
+
+**评分口径** · 两项 Reporter 案例采用 Upright 维护者评分，其余四项采用 GitHub 全局库评分。全局库另将 [67990 评为中危 5.4][db90]、[67993 评为高危 8.8][db93]，图中每个 CVE 只统计一次。
 
 ## 共同报告的两项漏洞
 
@@ -43,6 +47,8 @@
 
 ### 已发布个人技术说明 · B
 
+[67986][json86]、[67990][json90] 和 [67991][json91] 的 CVE 官方记录均直接引用了我发布的对应 Gist。
+
 - **[CVE-2026-67986][cve86]** · amazing_print 中的 Ruby 代码注入。修复版本尚未确认。\
   [中文报告](cases/CVE-2026-67986.zh-CN.md) · [English](cases/CVE-2026-67986.md) · [个人 Gist][gist86]
 - **[CVE-2026-67991][cve91]** · RubyLLM 名称规范化中的正则表达式拒绝服务（ReDoS）。\
@@ -70,13 +76,15 @@
 
 ## 研究方法与贡献边界
 
+我是北京邮电大学网络空间安全学院硕士研究生，研究开源软件的应用安全，关注源代码分析、漏洞验证和 AI 辅助研究。
+
 - [漏洞分析](methodology/vulnerability-analysis.md) · 对照公告、修复提交与发布标签，区分公开事实、技术推断与实际运行结果。
 - [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料，**C** 记录团队研究中的具体分工。个人公开证据仅统计 A、B 两类，按 CVE 编号去重。
 - [AI 辅助分析](methodology/ai-assisted-analysis.md) · AI 用于整理问题，技术结论和贡献归属由我对照原始材料复核。
 
 ## 内容许可
 
-Yankun Zhang（@Zykis1024）的原创正文和自制 Mermaid 图示采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。你可以转载、改编和商用。使用时请注明作者与[作品来源](https://github.com/Zykis1024/Security-Research-Portfolio)，附上许可链接，并标明所做的修改。
+Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享署名 4.0 国际许可协议（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。你可以转载、改编和商用。使用时请注明作者与[作品来源](https://github.com/Zykis1024/Security-Research-Portfolio)，附上许可链接，并标明所做的修改。
 
 第三方引文、代码摘录及外部链接所指材料保留各自的权利与许可。详见[许可全文](LICENSE)和[第三方声明](THIRD_PARTY_NOTICES.md)。
 
@@ -102,3 +110,9 @@ Yankun Zhang（@Zykis1024）的原创正文和自制 Mermaid 图示采用 [知�
 [stable]: https://github.com/crmne/ruby_llm/releases/tag/v2.0.0
 [cve87]: https://www.cve.org/CVERecord?id=CVE-2026-67987
 [cve89]: https://www.cve.org/CVERecord?id=CVE-2026-67989
+[db86]: https://github.com/advisories/GHSA-4fc2-r6x5-wm8p
+[db87]: https://github.com/advisories/GHSA-5m38-526f-3498
+[db89]: https://github.com/advisories/GHSA-57hg-jgw4-wcqw
+[db90]: https://github.com/advisories/GHSA-q9r6-h8cx-q7qp
+[db91]: https://github.com/advisories/GHSA-42r3-x6vx-x49x
+[db93]: https://github.com/advisories/GHSA-87h2-rxqx-gq78
