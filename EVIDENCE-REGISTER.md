@@ -2,20 +2,35 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [公开来源](SOURCES.md) · [核验方法](methodology/evidence-validation.md)
 
-**Yankun Zhang（@Zykis1024）** · 核验日期 2026-12-12 · 公开记录使用 UTC，截图日期按界面原文保留
-
-[Upright 代理公告][report90]和[登录公告][report93]均将 **@Zykis1024** 与 **@q7256** 列为 **Reporter**。已逐项核对本人提供的两张脱敏 GitHub 截图。每张截图均显示对应 CVE 编号和 `Zykis1024 accepted credit on Oct 7`。两项接受状态均为 **Accepted**，依据仅适用于 @Zykis1024。截图未随仓库发布。
+**Yankun Zhang（@Zykis1024）** · 署名复核 2026-12-23 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
 
 | 核验项目 | 数量 |
 |---|---:|
-| 已接受的 Reporter 署名 | **2** |
+| 已接受的 Reporter 署名（按项目 GHSA） | **7** |
+| 收录的公开 CVE（按 CVE 编号） | **6** |
+| 有个人公开证据的 CVE（A 或 B） | **4** |
 | [个人公开 Gist][gists] | **3** |
 | 直接引用本人 Gist 的 CVE | **3** |
-| 已核实的公开 CVE 记录 | **6** |
 
-67990 同时有署名和 Gist。共 **4** 个不同编号有可核验的个人公开材料，另 **2** 个编号依据本人确认的团队分工列为 C 级，单独统计。各项不可相加，均不代表独立发现数量。
+## 已接受的项目公告署名
 
-## 核验总表
+以下七份公告均已公开，Credits 均将 @Zykis1024 列为 Reporter，七项署名均为 **Accepted**。逐条核对 GitHub 仓库安全公告 API 的 `state=published`、`withdrawn_at=null`，并核对 `credits_detailed` 中该账号的 `type=reporter` 和 `state=accepted`。该状态来自 GitHub，CVE JSON 不记录接受操作。
+
+| 项目 | 公告及署名 | 风险等级 | 公告修复版本 | 关联 CVE | 发布日期 |
+| --- | --- | --- | --- | --- | --- |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | High | 6.0.7 | 未列出 | 2026-12-22 |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Moderate | 1.3.3 | 未列出 | 2026-12-22 |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Low | 6.0.7 | 未列出 | 2026-12-22 |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | Low | 1.3.3 | 未列出 | 2026-12-22 |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Low | 1.3.3 | 未列出 | 2026-12-22 |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | Low | 0.4.0 | [67990][cve90] | 2026-10-06 |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | Low | 0.4.0 | [67993][cve93] | 2026-10-06 |
+
+- **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 1 份、低危 5 份。五份新公告的 `cve_id` 和 CVSS 数值为空，不据此推断编号申请状态，也不自行换算分数。
+- **CVE 统计**　两项 Upright 同时出现在两张表内。六个 CVE 中，67990 同时有署名和 Gist，按编号去重后四项具备个人公开证据，另两项为本人确认的团队参与。按下文评分口径，高危 4 项、中危 0 项、低危 2 项。
+- **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。新增五项仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
+
+## CVE 核验总表
 
 点击 CVE 编号查看官方页面，点击发布日期查看 CVE Program 的原始 JSON。六条记录的 `cveMetadata.state` 均为 `PUBLISHED`。
 
@@ -28,7 +43,7 @@
 | [CVE-2026-67987][cve87] · [2026-09-29][json87] | [RubyLLM][ruby] · 未见署名 · 未见 Gist | **C** · 团队研究（本人确认） |
 | [CVE-2026-67989][cve89] · [2026-10-02][json89] | [RubyLLM][ruby] · 未见署名 · 未见 Gist | **C** · 团队研究（本人确认） |
 
-- **A · 仓库公告署名**。项目公告 Credits 明列账号及 Reporter 角色，GitHub 时间线截图确认本人接受署名。CVE JSON 不记录该操作。公开署名支持共同报告，具体分工另需证据。
+- **A · 仓库公告署名**。项目公告 Credits 明列账号及 Reporter 角色，接受状态另核对 GitHub 记录。署名证明报告角色，具体分工另需证据。
 - **B · 个人公开材料**。本人账号发布的 Gist 须公开可读，文件和正文须明确对应本编号。另查 CNA 的 `references`，仅在其中列有该 Gist 链接时记录官方直接引用。仅凭发布记录无法认定独立发现、独立验证或编写修复。
 - **C · 团队参与记录**。依据可靠的团队记录或本人逐项确认的分工说明。67987 和 67989 依据本人陈述登记，公开资料无法独立核实具体分工。C 级不增加公开署名、Gist 或官方引用数量。
 
@@ -159,3 +174,8 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [tag0]: https://github.com/crmne/ruby_llm/blob/v2.0.0.rc1/lib/ruby_llm/support/utils.rb#L3-L29
 [tag1]: https://github.com/crmne/ruby_llm/blob/v2.0.0/lib/ruby_llm/support/utils.rb#L3-L29
 [extract]: https://github.com/crmne/ruby_llm/commit/17a0ec4f01c2ac1186599551b9ba0c13fad54334
+[httpHigh]: https://github.com/httprb/http/security/advisories/GHSA-8wcq-jcmr-x237
+[covXss]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-22cm-mw22-5p4v
+[httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
+[covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
+[covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9

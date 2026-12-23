@@ -2,7 +2,25 @@
 
 **Yankun Zhang**（[@Zykis1024](https://github.com/Zykis1024)） · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**2 项已接受的 Reporter 署名** · **[3 篇个人 Gist][gists] 获 CVE 记录引用** · **6 项公开 CVE 案例**
+**7 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
+
+![按风险等级统计。Reporter 署名公告共 7 份，高危 1、中危 1、低危 5。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
+
+## GitHub 安全公告署名 · Reporter
+
+| 项目 | GitHub 安全公告 | 问题类型 | 公告评级 |
+| --- | --- | --- | --- |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | 高危 |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | 中危 |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | 低危 |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | 低危 |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | 覆盖率结果文件路径遍历 | 低危 |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 |
+
+每份公告计一次，即使它涵盖多个问题。两份 Upright 公告也收录在下方的 CVE 表中。截至 2026-12-23，HTTP.rb 和 SimpleCov 的五份公告均未列出 CVE 编号或 CVSS 分值。
+
+## CVE 案例与技术报告
 
 | CVE · 技术报告 | 项目 | 漏洞类型 | CVSS v3.1 | 我的贡献 |
 |---|---|---|---|---|
@@ -13,13 +31,11 @@
 | [CVE-2026-67987](cases/CVE-2026-67987.md) | RubyLLM | 对话响应解析 ReDoS | [高危 7.5][db87] | 团队研究¹ |
 | [CVE-2026-67989](cases/CVE-2026-67989.md) | RubyLLM | 模型能力匹配 ReDoS | [高危 7.5][db89] | 团队研究¹ |
 
-¹ 按编号去重，**4 项 CVE 有个人公开证据**。67990 同时有署名和 Gist。另 2 项团队研究的分工依据本人陈述，公开资料无法独立核实。
+¹ 这 6 项中，**4 项 CVE 有个人公开证据**。67990 同时有署名和 Gist。另 2 项团队研究的分工依据本人陈述，公开资料无法独立核实。
 
-![全部 6 项 CVE 的风险与类型分布。高危 4 项，中危 0 项，低危 2 项。ReDoS 3 项，CSRF 2 项，代码注入 1 项。](assets/cve-overview.zh-CN.svg)
+**评分口径** · 两项 Upright CVE 采用维护者评分，其余四项采用 GitHub 全局库评分。全局库另将 [67990 评为中危 5.4][db90]、[67993 评为高危 8.8][db93]，图中每个 CVE 只统计一次。
 
-**评分口径** · 两项 Reporter 案例采用 Upright 维护者评分，其余四项采用 GitHub 全局库评分。全局库另将 [67990 评为中危 5.4][db90]、[67993 评为高危 8.8][db93]，图中每个 CVE 只统计一次。
-
-## 共同报告的两项漏洞
+## 共同报告的两项 Upright 漏洞
 
 我与 SiWen Jin（@q7256）共同报告了 [Basecamp Upright][up] 的两项跨站请求伪造（CSRF）问题。两份项目公告都将我们列为 **Reporter**。我已接受两项署名，接受状态依据[脱敏截图核验记录](EVIDENCE-REGISTER.md)。
 
@@ -71,15 +87,16 @@
 | 09-08、09-18 | RubyLLM 发布[候选版 2.0.0.rc1][rc] 和[正式版 2.0.0][stable]，均含 08-17 的三项修复。 |
 | 09-29、10-02 | CVE Program 于 09-29 公开 [67987][cve87] 和 [67993][cve93]，于 10-02 公开 [67989][cve89]。 |
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
+| 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
 
-两项署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
+两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
 ## 研究方法与贡献边界
 
 我是北京邮电大学网络空间安全学院硕士研究生，研究开源软件的应用安全，关注源代码分析、漏洞验证和 AI 辅助研究。
 
 - [漏洞分析](methodology/vulnerability-analysis.md) · 对照公告、修复提交与发布标签，区分公开事实、技术推断与实际运行结果。
-- [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料，**C** 记录团队研究中的具体分工。个人公开证据仅统计 A、B 两类，按 CVE 编号去重。
+- [证据核验](methodology/evidence-validation.md) · **A** 表示项目公告中的 Reporter 署名，**B** 表示本人发布的公开材料，**C** 记录团队研究中的具体分工。CVE 个人公开证据仅统计 A、B 两类，按 CVE 编号去重。Reporter 署名另按项目公告编号统计。
 - [AI 辅助分析](methodology/ai-assisted-analysis.md) · AI 用于整理问题，技术结论和贡献归属由我对照原始材料复核。
 
 ## 内容许可
@@ -116,3 +133,8 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [db90]: https://github.com/advisories/GHSA-q9r6-h8cx-q7qp
 [db91]: https://github.com/advisories/GHSA-42r3-x6vx-x49x
 [db93]: https://github.com/advisories/GHSA-87h2-rxqx-gq78
+[httpHigh]: https://github.com/httprb/http/security/advisories/GHSA-8wcq-jcmr-x237
+[covXss]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-22cm-mw22-5p4v
+[httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
+[covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
+[covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9

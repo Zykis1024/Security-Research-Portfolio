@@ -4,6 +4,22 @@
 
 按编号查阅原始资料。下表将 GitHub 全局公告与项目维护者发布的公告分列。查证 Reporter 身份时，请查看项目公告的 **Credits**。查证 Gist 引用时，请在 JSON 的 `containers.cna.references` 中查找原文链接。
 
+## 按项目核查 Reporter 署名
+
+[GitHub 仓库安全公告 API 说明](https://docs.github.com/en/rest/security-advisories/repository-advisories#get-a-repository-security-advisory) · [署名核验记录](EVIDENCE-REGISTER.md)
+
+点击编号查看维护者公告与 Credits。API 链接用于核对项目公告元数据，部分字段可能需要登录。HTTP.rb 的两份公告各自合并了多项问题。
+
+| 项目 | 项目公告 | 主要问题 | 公告列出的 CWE | 原始数据 |
+| --- | --- | --- | --- | --- |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | CWE-93, CWE-522, CWE-524, CWE-918 | [API](https://api.github.com/repos/httprb/http/security-advisories/GHSA-8wcq-jcmr-x237) |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | CWE-79 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-22cm-mw22-5p4v) |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | CWE-93, CWE-248, CWE-400, CWE-409 | [API](https://api.github.com/repos/httprb/http/security-advisories/GHSA-q3w3-fq3x-rhmc) |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | CWE-74 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-4cj5-hmwx-r888) |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | 覆盖率结果文件路径遍历 | CWE-22 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-v34c-wjr3-v6v9) |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-q3r2-rf24-9rj7) |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-28vc-xxc6-jprh) |
+
 ## CVE、公告与个人原文
 
 | CVE 与原始数据 | GitHub 全局库 · Unreviewed | 项目署名与个人材料 |
@@ -134,3 +150,8 @@
 [rev86]: https://github.com/amazing-print/amazing_print/commit/dc890dfafdf07088ea901df53c19c2710e5c5234
 [snapshot]: https://github.com/crmne/ruby_llm/commit/fa6f279847d6d7027814539d9c0dfc3bbdfd2a83
 [releases]: https://github.com/crmne/ruby_llm/releases
+[httpHigh]: https://github.com/httprb/http/security/advisories/GHSA-8wcq-jcmr-x237
+[covXss]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-22cm-mw22-5p4v
+[httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
+[covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
+[covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9

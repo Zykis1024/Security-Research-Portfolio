@@ -2,7 +2,25 @@
 
 **Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**2 accepted Reporter credits** · **[3 public Gists][gists] cited by CVE records** · **6 documented CVEs**
+**7 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
+
+![Severity by record type. Reporter advisories — 1 high, 1 moderate, 5 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
+
+## GitHub advisories with my Reporter credit
+
+| Project | Advisory | Issue | Severity |
+| --- | --- | --- | --- |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Retry errors, resource exhaustion and CRLF injection | Low |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub workflow command injection | Low |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Path traversal in coverage results | Low |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low |
+
+Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 23, 2026, the five HTTP.rb and SimpleCov advisories list no CVE ID or numeric CVSS score.
+
+## CVE case studies
 
 | CVE · Report | Project | Vulnerability type | CVSS v3.1 | My contribution |
 |---|---|---|---|---|
@@ -13,13 +31,11 @@
 | [CVE-2026-67987](cases/CVE-2026-67987.md) | RubyLLM | ReDoS in response parsing | [High 7.5][db87] | Team research¹ |
 | [CVE-2026-67989](cases/CVE-2026-67989.md) | RubyLLM | ReDoS in model matching | [High 7.5][db89] | Team research¹ |
 
-¹ **4 distinct CVEs** have public evidence of my contribution. CVE-2026-67990 has both a credit and a Gist. My role in the remaining two cases is self-reported.
+¹ Of these six, **4 distinct CVEs** have public evidence of my contribution. CVE-2026-67990 has both a credit and a Gist. My role in the remaining two cases is self-reported.
 
-![All 6 CVEs by severity and type. High 4, moderate 0, low 2. ReDoS 3, CSRF 2, code injection 1.](assets/cve-overview.en.svg)
+**Scoring** · The two Upright CVEs use the maintainers’ ratings. The other four use the GitHub Advisory Database. Its separate records rate [67990 at 5.4 (Moderate)][db90] and [67993 at 8.8 (High)][db93]. Each CVE counts once.
 
-**Scoring** · Both Reporter cases use the Upright maintainers’ ratings. The other four use the GitHub Advisory Database. Its separate records rate [67990 at 5.4 (Moderate)][db90] and [67993 at 8.8 (High)][db93]. Each CVE counts once.
-
-## Featured Reporter Contributions
+## Two reports on Upright
 
 SiWen Jin (@q7256) and I co-reported two cross-site request forgery (CSRF) issues in [Basecamp’s Upright][up]. Both project advisories list us as **Reporters**. I accepted both credits, as documented in the [verification notes based on redacted screenshots](EVIDENCE-REGISTER.md).
 
@@ -71,15 +87,16 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Sep 8 and 18 | RubyLLM shipped its three Aug 17 fixes in [2.0.0.rc1][rc] and then in the [stable 2.0.0 release][stable]. |
 | Sep 29 and Oct 2 | The CVE Program published [67987][cve87] and [67993][cve93] on Sep 29 and [67989][cve89] on Oct 2. |
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
+| Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
 
-Both acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
+Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
 ## Research methods and attribution
 
 I am a master’s student at the School of Cyberspace Security, Beijing University of Posts and Telecommunications (BUPT). I study application security in open-source software through code review and vulnerability verification.
 
 - [Vulnerability analysis](methodology/vulnerability-analysis.md) compares advisories, patches and release tags to separate documented facts, technical inferences and observed results.
-- [Evidence validation](methodology/evidence-validation.md) distinguishes project Reporter credit (**A**), a public note I published (**B**) and my role in team research (**C**). The public evidence count includes only A and B, counted once per CVE.
+- [Evidence validation](methodology/evidence-validation.md) distinguishes project Reporter credit (**A**), a public note I published (**B**) and my role in team research (**C**). For the six CVEs, I count A and B once per CVE. I count Reporter credits separately by project advisory ID.
 - [AI-assisted analysis](methodology/ai-assisted-analysis.md) helps me organize questions. I check technical conclusions and attribution against the original material.
 
 The methods, evidence register and source index are in Chinese.
@@ -118,3 +135,8 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [db90]: https://github.com/advisories/GHSA-q9r6-h8cx-q7qp
 [db91]: https://github.com/advisories/GHSA-42r3-x6vx-x49x
 [db93]: https://github.com/advisories/GHSA-87h2-rxqx-gq78
+[httpHigh]: https://github.com/httprb/http/security/advisories/GHSA-8wcq-jcmr-x237
+[covXss]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-22cm-mw22-5p4v
+[httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
+[covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
+[covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
