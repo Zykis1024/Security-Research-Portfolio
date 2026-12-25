@@ -2,11 +2,11 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [公开来源](SOURCES.md) · [核验方法](methodology/evidence-validation.md)
 
-**Yankun Zhang（@Zykis1024）** · 署名复核 2026-12-23 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
+**Yankun Zhang（@Zykis1024）** · 署名复核 2026-12-25 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
 
 | 核验项目 | 数量 |
 |---|---:|
-| 已接受的 Reporter 署名（按项目 GHSA） | **7** |
+| 已接受的 Reporter 署名（按项目 GHSA） | **8** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
 | 有个人公开证据的 CVE（A 或 B） | **4** |
 | [个人公开 Gist][gists] | **3** |
@@ -14,21 +14,22 @@
 
 ## 已接受的项目公告署名
 
-以下七份公告均已公开，Credits 均将 @Zykis1024 列为 Reporter，七项署名均为 **Accepted**。逐条核对 GitHub 仓库安全公告 API 的 `state=published`、`withdrawn_at=null`，并核对 `credits_detailed` 中该账号的 `type=reporter` 和 `state=accepted`。该状态来自 GitHub，CVE JSON 不记录接受操作。
+以下八份公开公告均将 @Zykis1024 列为 Reporter，署名状态均为 **Accepted**。逐条核对 GitHub 仓库安全公告 API 的 `state=published`、`withdrawn_at=null`，并核对 `credits_detailed` 中该账号的 `type=reporter` 和 `state=accepted`。该状态来自 GitHub，CVE JSON 不记录接受操作。
 
 | 项目 | 公告及署名 | 风险等级 | 公告修复版本 | 关联 CVE | 发布日期 |
 | --- | --- | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | High | 6.0.7 | 未列出 | 2026-12-22 |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Moderate | 1.3.3 | 未列出 | 2026-12-22 |
+| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | Low | ≥ 5.10.0 | 未列出 | 2026-12-25 |
 | HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Low | 6.0.7 | 未列出 | 2026-12-22 |
 | SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | Low | 1.3.3 | 未列出 | 2026-12-22 |
 | SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Low | 1.3.3 | 未列出 | 2026-12-22 |
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | Low | 0.4.0 | [67990][cve90] | 2026-10-06 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Low | 0.4.0 | [67993][cve93] | 2026-10-06 |
 
-- **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 1 份、低危 5 份。五份新公告的 `cve_id` 和 CVSS 数值为空，不据此推断编号申请状态，也不自行换算分数。
+- **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 1 份、低危 6 份。除 Upright 外，其余六份公告的 `cve_id` 和 CVSS 数值为空，不据此推断编号申请状态，也不自行换算分数。
 - **CVE 统计**　两项 Upright 同时出现在两张表内。六个 CVE 中，67990 同时有署名和 Gist，按编号去重后四项具备个人公开证据，另两项为本人确认的团队参与。按下文评分口径，高危 4 项、中危 0 项、低危 2 项。
-- **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。新增五项仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
+- **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。parallel_tests 的署名于 2026-12-25 接受，已通过 GitHub 回读确认。HTTP.rb 和 SimpleCov 仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
 
 ## CVE 核验总表
 
@@ -179,3 +180,4 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
 [covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
 [covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
+[parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2

@@ -2,9 +2,9 @@
 
 **Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**7 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
+**8 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
 
-![Severity by record type. Reporter advisories — 1 high, 1 moderate, 5 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
+![Severity by record type. Reporter advisories — 1 high, 1 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
 ## GitHub advisories with my Reporter credit
 
@@ -12,13 +12,14 @@
 | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate |
+| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | Ruby code injection via test file names | Low |
 | HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Retry errors, resource exhaustion and CRLF injection | Low |
 | SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub workflow command injection | Low |
 | SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Path traversal in coverage results | Low |
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low |
 
-Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 23, 2026, the five HTTP.rb and SimpleCov advisories list no CVE ID or numeric CVSS score.
+Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 25, 2026, the other six advisories list no CVE ID or numeric CVSS score.
 
 ## CVE case studies
 
@@ -88,6 +89,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Sep 29 and Oct 2 | The CVE Program published [67987][cve87] and [67993][cve93] on Sep 29 and [67989][cve89] on Oct 2. |
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
+| Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -140,3 +142,4 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
 [covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
 [covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
+[parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2

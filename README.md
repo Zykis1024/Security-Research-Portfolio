@@ -2,9 +2,9 @@
 
 **Yankun Zhang**（[@Zykis1024](https://github.com/Zykis1024)） · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**7 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
+**8 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
 
-![按风险等级统计。Reporter 署名公告共 7 份，高危 1、中危 1、低危 5。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
+![按风险等级统计。Reporter 署名公告共 8 份，高危 1、中危 1、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
 
 ## GitHub 安全公告署名 · Reporter
 
@@ -12,13 +12,14 @@
 | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | 高危 |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | 中危 |
+| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | 测试文件名引发的 Ruby 代码注入 | 低危 |
 | HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | 低危 |
 | SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | 低危 |
 | SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | 覆盖率结果文件路径遍历 | 低危 |
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 |
 
-每份公告计一次，即使它涵盖多个问题。两份 Upright 公告也收录在下方的 CVE 表中。截至 2026-12-23，HTTP.rb 和 SimpleCov 的五份公告均未列出 CVE 编号或 CVSS 分值。
+每份公告计一次，即使它涵盖多个问题。两份 Upright 公告也收录在下方的 CVE 表中。截至 2026-12-25，另六份公告均未列出 CVE 编号或 CVSS 分值。
 
 ## CVE 案例与技术报告
 
@@ -88,6 +89,7 @@
 | 09-29、10-02 | CVE Program 于 09-29 公开 [67987][cve87] 和 [67993][cve93]，于 10-02 公开 [67989][cve89]。 |
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
 | 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
+| 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -138,3 +140,4 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
 [covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
 [covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
+[parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
