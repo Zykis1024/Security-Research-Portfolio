@@ -2,9 +2,9 @@
 
 **Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**8 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
+**10 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
 
-![Severity by record type. Reporter advisories — 1 high, 1 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
+![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
 ## GitHub advisories with my Reporter credit
 
@@ -12,6 +12,8 @@
 | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate |
+| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | Unauthenticated access to read, edit or delete private posts after author deletion | Moderate 4.8 |
+| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | Registered users can lock or pin topics without moderator privileges | Moderate 4.3 |
 | parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | Ruby code injection via test file names | Low |
 | HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Retry errors, resource exhaustion and CRLF injection | Low |
 | SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub workflow command injection | Low |
@@ -19,7 +21,7 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low |
 
-Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 25, 2026, the other six advisories list no CVE ID or numeric CVSS score.
+Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 28, 2026, the other eight advisories list no CVE ID. Both Thredded advisories include CVSS 3.1 scores.
 
 ## CVE case studies
 
@@ -90,6 +92,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
+| Dec 26 | Thredded published advisories on [private post access][threddedPosts] and [topic moderation permissions][threddedFlags]. Version 2.1.1 fixes both issues. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -142,4 +145,6 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
 [covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
 [covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
+[threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
+[threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2

@@ -14,6 +14,8 @@
 | --- | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | CWE-93, CWE-522, CWE-524, CWE-918 | [API](https://api.github.com/repos/httprb/http/security-advisories/GHSA-8wcq-jcmr-x237) |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | CWE-79 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-22cm-mw22-5p4v) |
+| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | 作者账号删除后，未登录者可读写或删除私帖 | CWE-639 | [API](https://api.github.com/repos/thredded/thredded/security-advisories/GHSA-965v-qm8r-37w3) |
+| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | 普通用户可越权锁定或置顶主题 | CWE-915 | [API](https://api.github.com/repos/thredded/thredded/security-advisories/GHSA-pcm6-95r6-wg8g) |
 | parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | 测试文件名引发的 Ruby 代码注入 | CWE-94 | [API](https://api.github.com/repos/grosser/parallel_tests/security-advisories/GHSA-g4p8-x73g-cww2) |
 | HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | CWE-93, CWE-248, CWE-400, CWE-409 | [API](https://api.github.com/repos/httprb/http/security-advisories/GHSA-q3w3-fq3x-rhmc) |
 | SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | CWE-74 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-4cj5-hmwx-r888) |
@@ -156,4 +158,6 @@
 [httpLow]: https://github.com/httprb/http/security/advisories/GHSA-q3w3-fq3x-rhmc
 [covCmd]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-4cj5-hmwx-r888
 [covPath]: https://github.com/simplecov-ruby/simplecov/security/advisories/GHSA-v34c-wjr3-v6v9
+[threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
+[threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
