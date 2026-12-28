@@ -2,26 +2,37 @@
 
 **Yankun Zhang**（[@Zykis1024](https://github.com/Zykis1024)） · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**10 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
+**20 个问题获上游公开致谢** · **10 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
 
 ![按风险等级统计。Reporter 署名公告共 10 份，高危 1、中危 3、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
 
 ## GitHub 安全公告署名 · Reporter
 
-| 项目 | GitHub 安全公告 | 问题类型 | 公告评级 |
-| --- | --- | --- | --- |
-| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | 高危 |
-| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | 中危 |
-| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | 作者账号删除后，未登录者可读写或删除私帖 | 中危 4.8 |
-| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | 普通用户可越权锁定或置顶主题 | 中危 4.3 |
-| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | 测试文件名引发的 Ruby 代码注入 | 低危 |
-| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | 低危 |
-| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | 低危 |
-| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | 覆盖率结果文件路径遍历 | 低危 |
-| Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 |
-| Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 |
+| 项目 | GitHub 安全公告 | 问题类型 | 公告评级 | 问题数 |
+| --- | --- | --- | --- | ---: |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | 高危 | 4 |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | 中危 | 1 |
+| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | 作者账号删除后，未登录者可读写或删除私帖 | 中危 4.8 | 1 |
+| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | 普通用户可越权锁定或置顶主题 | 中危 4.3 | 1 |
+| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | 测试文件名引发的 Ruby 代码注入 | 低危 | 1 |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | 重试处理、解压资源消耗与 CRLF 注入 | 低危 | 4 |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub 工作流命令注入 | 低危 | 1 |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | 覆盖率结果文件路径遍历 | 低危 | 1 |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 | 1 |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 | 1 |
 
-每份公告计一次，即使它涵盖多个问题。两份 Upright 公告也收录在下方的 CVE 表中。截至 2026-12-28，其余八份公告均未列出 CVE 编号。其中两份 Thredded 公告提供了 CVSS 3.1 评分。
+这 10 份公告覆盖 **16 个问题**。HTTP.rb 的两份公告各列 4 个问题。图表按公告统计，每份只计一次，等级取自维护者公告。截至 2026-12-28，仅两份 Upright 公告列有 CVE 编号。
+
+## 发布说明与变更日志中另获致谢的 4 个问题
+
+| 修复版本 | 问题 | 上游署名 |
+| --- | --- | --- |
+| [Gollum 6.1.1][gollum611] | Overview 页面输出转义不完整 | 张延坤（Yankun Zhang，@Zykis1024） |
+| [Gollum 6.1.1][gollum611] | RSS 订阅内容输出转义不完整 | 张延坤（Yankun Zhang，@Zykis1024） |
+| [Thredded 2.1.1][thredded211] | [被封禁用户仍可发起私密话题][thredded1036] | Yanxiang Ma |
+| [AnyStyle 1.7.0][anyStyle170] | PDF 文本提取过程中的命令注入 | Yanxiang Ma |
+
+我也使用 **Yanxiang Ma** 报告问题。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 对 3 个问题一并致谢，其中 2 个已列入上方公告表，这里只计第 3 个。本表 4 项单独统计，不计入 Reporter 署名或 CVE 数量。
 
 ## CVE 案例与技术报告
 
@@ -92,7 +103,8 @@
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
 | 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
 | 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
-| 12-26 | Thredded 发布[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]两份公告。2.1.1 已修复这两个问题。 |
+| 12-26 | [Thredded 2.1.1][thredded211] 对 3 个问题一并致谢，其中[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]有独立公告。[AnyStyle 1.7.0 更新日志][anyStyle170]记录了 PDF 转换问题的报告者。 |
+| 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -146,3 +158,8 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
+[gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
+[thredded1036]: https://github.com/thredded/thredded/pull/1036
+[anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
+[simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3

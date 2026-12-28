@@ -2,26 +2,37 @@
 
 **Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**10 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
+**20 publicly credited issues** · **10 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
 
 ![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
 ## GitHub advisories with my Reporter credit
 
-| Project | Advisory | Issue | Severity |
-| --- | --- | --- | --- |
-| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High |
-| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate |
-| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | Unauthenticated access to read, edit or delete private posts after author deletion | Moderate 4.8 |
-| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | Registered users can lock or pin topics without moderator privileges | Moderate 4.3 |
-| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | Ruby code injection via test file names | Low |
-| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Retry errors, resource exhaustion and CRLF injection | Low |
-| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub workflow command injection | Low |
-| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Path traversal in coverage results | Low |
-| Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low |
-| Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low |
+| Project | Advisory | Summary | Severity | Issues |
+| --- | --- | --- | --- | ---: |
+| HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High | 4 |
+| SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate | 1 |
+| Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | Unauthenticated access to read, edit or delete private posts after author deletion | Moderate 4.8 | 1 |
+| Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | Registered users can lock or pin topics without moderator privileges | Moderate 4.3 | 1 |
+| parallel_tests | [GHSA-g4p8-x73g-cww2][parallelTests] | Ruby code injection via test file names | Low | 1 |
+| HTTP.rb | [GHSA-q3w3-fq3x-rhmc][httpLow] | Retry errors, resource exhaustion and CRLF injection | Low | 4 |
+| SimpleCov | [GHSA-4cj5-hmwx-r888][covCmd] | GitHub workflow command injection | Low | 1 |
+| SimpleCov | [GHSA-v34c-wjr3-v6v9][covPath] | Path traversal in coverage results | Low | 1 |
+| Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low | 1 |
+| Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low | 1 |
 
-Each advisory counts once, even when it covers multiple issues. The two Upright advisories also appear in the CVE table. As of December 28, 2026, the other eight advisories list no CVE ID. Both Thredded advisories include CVSS 3.1 scores.
+These 10 advisories cover **16 issues**. Each HTTP.rb advisory lists four. The chart counts each advisory once at its published severity. Only the two Upright advisories list CVE IDs as of December 28, 2026.
+
+## Four more issues credited in release notes and changelogs
+
+| Release | Issue | Published credit |
+| --- | --- | --- |
+| [Gollum 6.1.1][gollum611] | Insufficient output escaping in the Overview page | Yankun Zhang (@Zykis1024) |
+| [Gollum 6.1.1][gollum611] | Insufficient output escaping in the RSS feed | Yankun Zhang (@Zykis1024) |
+| [Thredded 2.1.1][thredded211] | [Blocked users could start private topics][thredded1036] | Yanxiang Ma |
+| [AnyStyle 1.7.0][anyStyle170] | Command injection during PDF text extraction | Yanxiang Ma |
+
+I also report under the name **Yanxiang Ma**, linked to @Zykis1024 in the [SimpleCov release notes][simplecov133]. Thredded credits me for three reports. Two appear in the advisory table, so only the third appears here. I count these four issues separately from GitHub Reporter credits and CVE IDs.
 
 ## CVE case studies
 
@@ -92,7 +103,8 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
-| Dec 26 | Thredded published advisories on [private post access][threddedPosts] and [topic moderation permissions][threddedFlags]. Version 2.1.1 fixes both issues. |
+| Dec 26 | [Thredded 2.1.1][thredded211] credited all three reports, including [private post access][threddedPosts] and [topic moderation][threddedFlags]. The [AnyStyle 1.7.0 changelog][anyStyle170] credited the PDF conversion report. |
+| Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -148,3 +160,8 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
+[gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
+[thredded1036]: https://github.com/thredded/thredded/pull/1036
+[anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
+[simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3

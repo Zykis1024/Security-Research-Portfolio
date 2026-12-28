@@ -23,6 +23,15 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-q3r2-rf24-9rj7) |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-28vc-xxc6-jprh) |
 
+## 版本说明中的公开致谢
+
+| 项目 | 一手来源 | 核对位置 |
+| --- | --- | --- |
+| SimpleCov | [v1.3.3 发布说明][simplecov133] | 三项报告的致谢将 Yanxiang Ma 与 @Zykis1024 并列。 |
+| Thredded | [v2.1.1 发布说明][thredded211] · [变更日志][threddedLog] · [PR #1036][thredded1036] | 发布说明末尾对三项报告一并致谢。PR 仅用于定位其中的私密话题创建权限修复。 |
+| AnyStyle | [v1.7.0 HISTORY.md][anyStyle170] | 1.7.0 首条变更在 PDF 文本提取修复旁注明报告者。 |
+| Gollum | [v6.1.1 发布说明][gollum611] | Security 栏中英文姓名及账号下方列出 Overview 和 RSS 两项。 |
+
 ## CVE、公告与个人原文
 
 | CVE 与原始数据 | GitHub 全局库 · Unreviewed | 项目署名与个人材料 |
@@ -161,3 +170,9 @@
 [threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
+[gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
+[thredded1036]: https://github.com/thredded/thredded/pull/1036
+[anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
+[simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
+[threddedLog]: https://github.com/thredded/thredded/blob/v2.1.1/CHANGELOG.md

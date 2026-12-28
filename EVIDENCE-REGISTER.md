@@ -6,6 +6,7 @@
 
 | 核验项目 | 数量 |
 |---|---:|
+| 获公开致谢的问题（按问题去重） | **20** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **10** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
 | 有个人公开证据的 CVE（A 或 B） | **4** |
@@ -32,6 +33,19 @@
 - **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 3 份、低危 6 份。除 Upright 外，其余八份公告均未列出 CVE 编号。[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]两份公告的 CVSS 3.1 评分分别为 4.8 和 4.3。其他六份未列出分数。
 - **CVE 统计**　两项 Upright 同时出现在两张表内。六个 CVE 中，67990 同时有署名和 Gist，按编号去重后四项具备个人公开证据，另两项为本人确认的团队参与。按下文评分口径，高危 4 项、中危 0 项、低危 2 项。
 - **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。parallel_tests 的署名于 2026-12-25 接受。Thredded 两份公告的署名均于 2026-12-28 接受，已通过 GitHub 回读确认。HTTP.rb 和 SimpleCov 仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
+
+## 公开致谢覆盖的问题
+
+截至 2026-12-28，按上游列出的问题核对署名。两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 4 项。
+
+| 公开出处 | 署名与范围 | 已计入公告的问题数 | 另计问题数 |
+| --- | --- | ---: | ---: |
+| [SimpleCov 1.3.3][simplecov133] | Yanxiang Ma（@Zykis1024），对应三份公告 | 3 | 0 |
+| [Thredded 2.1.1][thredded211] | Yanxiang Ma，覆盖三项。另计[被封禁用户发起私密话题][thredded1036] | 2 | 1 |
+| [AnyStyle 1.7.0][anyStyle170] | Yanxiang Ma，PDF 文本提取命令注入 | 0 | 1 |
+| [Gollum 6.1.1][gollum611] | 张延坤（Yankun Zhang，@Zykis1024），Security 下的 Overview 与 RSS 两项转义修复 | 0 | 2 |
+
+Yanxiang Ma 是本人报告问题时使用的名字。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
 
 ## CVE 核验总表
 
@@ -185,3 +199,8 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [threddedPosts]: https://github.com/thredded/thredded/security/advisories/GHSA-965v-qm8r-37w3
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
+[gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
+[thredded1036]: https://github.com/thredded/thredded/pull/1036
+[anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
+[simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
