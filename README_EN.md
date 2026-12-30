@@ -1,10 +1,14 @@
 # Security Research Portfolio
 
-**Yankun Zhang** ([@Zykis1024](https://github.com/Zykis1024)) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
+**Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**20 publicly credited issues** · **10 accepted GitHub Reporter credits** · **6 documented CVEs** · **[3 public Gists][gists] cited by CVE records**
+**30 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
 
-![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
+Upstream projects publicly credited **35 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
+
+![35 credits by primary source. Advisories 16, release notes or changelogs 5, pull requests 2, commits 12. The 30 reports cover injection and escaping 12, destinations and trust 6, access control and CSRF 5, availability 5, and paths 2. Five hardening contributions are counted separately.](assets/contributions.en.svg)
+
+[Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
 ## GitHub advisories with my Reporter credit
 
@@ -21,18 +25,41 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low | 1 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low | 1 |
 
-These 10 advisories cover **16 issues**. Each HTTP.rb advisory lists four. The chart counts each advisory once at its published severity. Only the two Upright advisories list CVE IDs as of December 28, 2026.
+![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
-## Four more issues credited in release notes and changelogs
+Each HTTP.rb advisory covers four issues. The left chart counts advisories by maintainer severity. The right chart counts distinct CVE IDs. Only the two Upright advisories list CVE IDs as of December 30, 2026.
 
-| Release | Issue | Published credit |
-| --- | --- | --- |
-| [Gollum 6.1.1][gollum611] | Insufficient output escaping in the Overview page | Yankun Zhang (@Zykis1024) |
-| [Gollum 6.1.1][gollum611] | Insufficient output escaping in the RSS feed | Yankun Zhang (@Zykis1024) |
-| [Thredded 2.1.1][thredded211] | [Blocked users could start private topics][thredded1036] | Yanxiang Ma |
-| [AnyStyle 1.7.0][anyStyle170] | Command injection during PDF text extraction | Yanxiang Ma |
+<a name="reports"></a>
 
-I also report under the name **Yanxiang Ma**, linked to @Zykis1024 in the [SimpleCov release notes][simplecov133]. Thredded credits me for three reports. Two appear in the advisory table, so only the third appears here. I count these four issues separately from GitHub Reporter credits and CVE IDs.
+## 14 other publicly credited reports
+
+| Project | Upstream record and issue | Credited as | Count |
+| --- | --- | --- | ---: |
+| Fastlane | [PR #30909][fastPR] credits the report of HTML injection in documentation. [2.243.1][fastRel] includes the fix. | @Zykis1024 | 1 |
+| Hashie | [PR #688][hashPR] addresses a stack overflow when converting self-referential data. | @Zykis1024 | 1 |
+| BinData | The [changelog][binLog] credits a report of a hang during buffer parsing. A fixed release is unconfirmed. | Yankun Zhang | 1 |
+| X CLI | [Link destination selection][xLink] and [terminal control characters][xOut]. The latter counts once across two clients. | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
+| Lobsters | [Open redirect][lobRedirect] and [TLS certificate verification][lobTls] | Yanxiang Ma | 2 |
+| Vernier | [HTML filename escaping][vernHtml] and [download filename handling][vernName], both included in [1.13.1][vernRel] | Yanxiang Ma | 2 |
+| Sequel | [Adapter loading path restrictions][seqPath] | Yankun Zhang | 1 |
+| Gollum | Output escaping in the Overview page and RSS feed in [6.1.1][gollum611] | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
+| Thredded | [Blocked users could start private topics][thredded1036], addressed in [2.1.1][thredded211] | Yanxiang Ma | 1 |
+| AnyStyle | Command injection during PDF text extraction in [1.7.0][anyStyle170] | Yanxiang Ma | 1 |
+
+I submitted some reports under my nickname, **Yanxiang Ma (燕相马)**. The [SimpleCov release notes][simplecov133] link that name to @Zykis1024. Two other Thredded reports already appear in the advisory table. These counts reflect public acknowledgements. Projects may differ in whether they consider a report a distinct vulnerability or assign a CVE.
+
+<a name="hardening"></a>
+
+## 5 security hardening contributions
+
+| Project | Upstream change | Credited as | Count |
+| --- | --- | --- | ---: |
+| Sequel | SQL quoting for [H2 transaction IDs][seqH2], [SQL Anywhere table names][seqSA], [MySQL stored procedure names][seqProc] and [prepared statement names][seqPrep] | Yankun Zhang | 4 |
+| CarrierWave | [PR #2838][cwPR] restricts metadata filenames to the storage directory. The [merge commit][cwCommit] counts with the PR as one change. | Yankun Zhang | 1 |
+
+The maintainers described these changes as hardening or explicitly ruled out a standalone security issue. I reported the issues and upstream implemented the fixes. These five entries are excluded from report, advisory and CVE totals.
+
+<a name="cases"></a>
 
 ## CVE case studies
 
@@ -101,10 +128,12 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Sep 8 and 18 | RubyLLM shipped its three Aug 17 fixes in [2.0.0.rc1][rc] and then in the [stable 2.0.0 release][stable]. |
 | Sep 29 and Oct 2 | The CVE Program published [67987][cve87] and [67993][cve93] on Sep 29 and [67989][cve89] on Oct 2. |
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
+| Dec 20 | Fastlane merged [#30909][fastPR] and Hashie merged [#688][hashPR]. Both credit @Zykis1024. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
 | Dec 26 | [Thredded 2.1.1][thredded211] credited all three reports, including [private post access][threddedPosts] and [topic moderation][threddedFlags]. The [AnyStyle 1.7.0 changelog][anyStyle170] credited the PDF conversion report. |
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
+| Dec 29 | [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -165,3 +194,21 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
+[fastPR]: https://github.com/fastlane/fastlane/pull/30909
+[hashPR]: https://github.com/hashie/hashie/pull/688
+[binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
+[seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
+[seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627
+[seqSA]: https://github.com/jeremyevans/sequel/commit/d9fad0e052797812c363679886ebb59eae64ba8c
+[seqProc]: https://github.com/jeremyevans/sequel/commit/7215da72a87f521e442327fd271899ab75198c17
+[seqPrep]: https://github.com/jeremyevans/sequel/commit/bfec0c99c2e29cfc8787b80b62f16867fef4a575
+[xLink]: https://github.com/sferik/x-cli/commit/9f52a2b54e5ad9a6e5b9b93f3240350b1f7f0024
+[xOut]: https://github.com/sferik/x-cli/commit/1de1076ecffbba9a267c7d137d2568142ed9a37a
+[cwCommit]: https://github.com/carrierwaveuploader/carrierwave/commit/9276e3f8bca2263fac07aee4f81d86eead442b07
+[lobRedirect]: https://github.com/lobsters/lobsters/commit/774bc08f12c41b77bdbc7622efcee1c388ae9f62
+[lobTls]: https://github.com/lobsters/lobsters/commit/9ca4a7da277b6a5401c1662c9f0ece73db57be1a
+[vernHtml]: https://github.com/jhawthorn/vernier/commit/1430a705596c12553179fea36e62333520203675
+[vernName]: https://github.com/jhawthorn/vernier/commit/c00d44618e7df3ec9521fe7516bffe598ca6b946
+[cwPR]: https://github.com/carrierwaveuploader/carrierwave/pull/2838
+[fastRel]: https://github.com/fastlane/fastlane/releases/tag/2.243.1
+[vernRel]: https://github.com/jhawthorn/vernier/releases/tag/v1.13.1

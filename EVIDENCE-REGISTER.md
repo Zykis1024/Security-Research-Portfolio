@@ -2,11 +2,13 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [公开来源](SOURCES.md) · [核验方法](methodology/evidence-validation.md)
 
-**Yankun Zhang（@Zykis1024）** · 署名复核 2026-12-28 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
+**张延坤（Yankun Zhang，@Zykis1024）** · 署名复核 2026-12-30 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
 
 | 核验项目 | 数量 |
 |---|---:|
-| 获公开致谢的问题（按问题去重） | **20** |
+| 上游公开致谢的贡献（去重） | **35** |
+| 其中，漏洞与安全问题报告 | **30** |
+| 其中，安全加固 | **5** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **10** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
 | 有个人公开证据的 CVE（A 或 B） | **4** |
@@ -34,9 +36,25 @@
 - **CVE 统计**　两项 Upright 同时出现在两张表内。六个 CVE 中，67990 同时有署名和 Gist，按编号去重后四项具备个人公开证据，另两项为本人确认的团队参与。按下文评分口径，高危 4 项、中危 0 项、低危 2 项。
 - **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。parallel_tests 的署名于 2026-12-25 接受。Thredded 两份公告的署名均于 2026-12-28 接受，已通过 GitHub 回读确认。HTTP.rb 和 SimpleCov 仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
 
-## 公开致谢覆盖的问题
+<a name="counts"></a>
 
-截至 2026-12-28，按上游列出的问题核对署名。两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 4 项。
+## 公开致谢如何计数
+
+截至 2026-12-30，**30 项报告 + 5 项加固 = 35 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 35 项相加。
+
+| 主证据 | 报告 | 加固 | 合计 |
+| --- | ---: | ---: | ---: |
+| GitHub 项目安全公告 | 16 | 0 | 16 |
+| 发布说明或变更日志 | 5 | 0 | 5 |
+| 合并请求（PR） | 2 | 0 | 2 |
+| 提交说明 | 7 | 5 | 12 |
+| **合计** | **30** | **5** | **35** |
+
+每项选取一份列有报告者的原始记录作为主证据。同一记录明确列出多个问题时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
+
+### 已收录的公告与版本致谢
+
+两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 4 项。
 
 | 公开出处 | 署名与范围 | 已计入公告的问题数 | 另计问题数 |
 | --- | --- | ---: | ---: |
@@ -45,7 +63,41 @@
 | [AnyStyle 1.7.0][anyStyle170] | Yanxiang Ma，PDF 文本提取命令注入 | 0 | 1 |
 | [Gollum 6.1.1][gollum611] | 张延坤（Yankun Zhang，@Zykis1024），Security 下的 Overview 与 RSS 两项转义修复 | 0 | 2 |
 
-Yanxiang Ma 是本人报告问题时使用的名字。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
+本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
+
+### PR、提交与变更日志中的另 15 项致谢
+
+以下 15 项分属 8 个项目。公开页面写明账号的，直接按账号匹配。仅列姓名的，同时核对本人确认或原报告归属。**Sequel 的 5 项和 Vernier 的 2 项由本人确认归属**，上游仅列姓名，未直接关联 GitHub 账号。表中署名描述报告贡献，不推定修复作者、CVE Finder 或 GitHub Reporter 身份。
+
+| 项目 | 公开致谢及对应问题 | 上游列名 | 分类 | 统计依据 |
+| --- | --- | --- | --- | --- |
+| Fastlane | [文档页面 HTML 注入][fastPR] | @Zykis1024 | 报告 | PR 正文署名，[2.243.1][fastRel] 是发行证据 |
+| Hashie | [自引用数据转换的栈溢出][hashPR] | @Zykis1024 | 报告 | PR 明确注明报告账号 |
+| BinData | [缓冲区解析挂起][binLog] | Yankun Zhang | 报告 | 变更日志列名，版本日期仍为占位符 |
+| X CLI | [链接打开目标][xLink] | 张延坤 / Yankun Zhang / @Zykis1024 | 报告 | 提交列出双语姓名和主页 |
+| X CLI | [终端控制字符处理][xOut] | 张延坤 / Yankun Zhang / @Zykis1024 | 报告 | 同一处理覆盖两个客户端，计一项 |
+| Lobsters | [开放重定向][lobRedirect] | Yanxiang Ma | 报告 | 提交致谢与原报告对应 |
+| Lobsters | [TLS 证书校验][lobTls] | Yanxiang Ma | 报告 | 与重定向问题分开记录 |
+| Vernier | [HTML 文件名转义][vernHtml] | Yanxiang Ma | 报告 | 提交署名，已进入 [1.13.1][vernRel] |
+| Vernier | [下载文件名处理][vernName] | Yanxiang Ma | 报告 | 与 HTML 输出不同，已进入 [1.13.1][vernRel] |
+| Sequel | [适配器加载路径][seqPath] | Yankun Zhang | 报告 | 单列路径限制报告，未主张独立漏洞认定 |
+| Sequel | [H2 事务标识][seqH2] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
+| Sequel | [SQL Anywhere 表名][seqSA] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
+| Sequel | [MySQL 存储过程名][seqProc] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
+| Sequel | [MySQL 预处理语句名][seqPrep] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
+| CarrierWave | [元数据文件名边界][cwCommit] | Yankun Zhang | 加固 | 上游明列为加固，[PR #2838][cwPR] 与合并提交计一次 |
+
+### 图表中的问题分类
+
+每项报告按主要问题归入一类，分类用于本作品集，不代表上游 CWE 或 CVSS 评级。HTTP.rb 按两份公告 Summary 中的分项序号核对。安全加固只在左侧来源图中展示。
+
+| 问题类型 | 数量 | 对应报告 |
+| --- | ---: | --- |
+| 注入与输出转义 | 12 | HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项 |
+| 请求目标与信任边界 | 6 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项 |
+| 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
+| 可用性 | 5 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData |
+| 路径处理 | 2 | SimpleCov 结果路径，Sequel 适配器路径 |
 
 ## CVE 核验总表
 
@@ -204,3 +256,21 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
+[fastPR]: https://github.com/fastlane/fastlane/pull/30909
+[hashPR]: https://github.com/hashie/hashie/pull/688
+[binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
+[seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
+[seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627
+[seqSA]: https://github.com/jeremyevans/sequel/commit/d9fad0e052797812c363679886ebb59eae64ba8c
+[seqProc]: https://github.com/jeremyevans/sequel/commit/7215da72a87f521e442327fd271899ab75198c17
+[seqPrep]: https://github.com/jeremyevans/sequel/commit/bfec0c99c2e29cfc8787b80b62f16867fef4a575
+[xLink]: https://github.com/sferik/x-cli/commit/9f52a2b54e5ad9a6e5b9b93f3240350b1f7f0024
+[xOut]: https://github.com/sferik/x-cli/commit/1de1076ecffbba9a267c7d137d2568142ed9a37a
+[cwCommit]: https://github.com/carrierwaveuploader/carrierwave/commit/9276e3f8bca2263fac07aee4f81d86eead442b07
+[lobRedirect]: https://github.com/lobsters/lobsters/commit/774bc08f12c41b77bdbc7622efcee1c388ae9f62
+[lobTls]: https://github.com/lobsters/lobsters/commit/9ca4a7da277b6a5401c1662c9f0ece73db57be1a
+[vernHtml]: https://github.com/jhawthorn/vernier/commit/1430a705596c12553179fea36e62333520203675
+[vernName]: https://github.com/jhawthorn/vernier/commit/c00d44618e7df3ec9521fe7516bffe598ca6b946
+[cwPR]: https://github.com/carrierwaveuploader/carrierwave/pull/2838
+[fastRel]: https://github.com/fastlane/fastlane/releases/tag/2.243.1
+[vernRel]: https://github.com/jhawthorn/vernier/releases/tag/v1.13.1

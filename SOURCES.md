@@ -2,7 +2,9 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md)
 
-按编号查阅原始资料。下表将 GitHub 全局公告与项目维护者发布的公告分列。查证 Reporter 身份时，请查看项目公告的 **Credits**。查证 Gist 引用时，请在 JSON 的 `containers.cna.references` 中查找原文链接。
+张延坤（Yankun Zhang）是本人姓名，燕相马（Yanxiang Ma）是本人昵称。下表沿用各上游的原始署名。
+
+下表将 GitHub 全局公告与项目维护者发布的公告分列。查证 Reporter 身份时，请查看项目公告的 **Credits**。查证 Gist 引用时，请在 JSON 的 `containers.cna.references` 中查找原文链接。
 
 ## 按项目核查 Reporter 署名
 
@@ -31,6 +33,22 @@
 | Thredded | [v2.1.1 发布说明][thredded211] · [变更日志][threddedLog] · [PR #1036][thredded1036] | 发布说明末尾对三项报告一并致谢。PR 仅用于定位其中的私密话题创建权限修复。 |
 | AnyStyle | [v1.7.0 HISTORY.md][anyStyle170] | 1.7.0 首条变更在 PDF 文本提取修复旁注明报告者。 |
 | Gollum | [v6.1.1 发布说明][gollum611] | Security 栏中英文姓名及账号下方列出 Overview 和 RSS 两项。 |
+
+## 其他上游署名与加固记录
+
+以下仅引用上游已公开的 PR、提交、变更日志及版本。每项的归属、分类和去重说明见[登记表](EVIDENCE-REGISTER.md#counts)。
+
+| 项目 | 公开原始证据 | 核对位置 |
+| --- | --- | --- |
+| Fastlane | [PR #30909][fastPR] · [2.243.1][fastRel] | PR 的 Problem 段列出 @Zykis1024。发布说明以 PR 编号对应，修复作者另列。 |
+| Hashie | [PR #688][hashPR] | 说明正文的报告者账号。 |
+| BinData | [ChangeLog.rdoc 第 5 行][binLog] | 以固定提交为准，列明 Yankun Zhang。该条目不证明版本已发布。 |
+| X CLI | [链接目标][xLink] · [终端输出][xOut] | 两份提交末尾均含双语姓名及 GitHub 主页，第二份覆盖两个客户端。 |
+| Lobsters | [重定向][lobRedirect] · [证书校验][lobTls] | 提交说明以 Yanxiang Ma 致谢。 |
+| Vernier | [HTML 文件名][vernHtml] · [下载文件名][vernName] · [1.13.1][vernRel] | 两份提交的 Reported-by 行列出 Yanxiang Ma。发行标签包含两份提交。 |
+| Sequel | [适配器路径][seqPath] | 提交末尾列出 Yankun Zhang。 |
+| Sequel | [H2][seqH2] · [SQL Anywhere][seqSA] · [MySQL 存储过程][seqProc] · [MySQL 预处理语句][seqPrep] | 四份提交均写明报告者及维护者的安全定性，单列加固。 |
+| CarrierWave | [合并提交][cwCommit] · [PR #2838][cwPR] | 两处对应同一加固，提交说明明确区分加固与独立漏洞。 |
 
 ## CVE、公告与个人原文
 
@@ -176,3 +194,21 @@
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [threddedLog]: https://github.com/thredded/thredded/blob/v2.1.1/CHANGELOG.md
+[fastPR]: https://github.com/fastlane/fastlane/pull/30909
+[hashPR]: https://github.com/hashie/hashie/pull/688
+[binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
+[seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
+[seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627
+[seqSA]: https://github.com/jeremyevans/sequel/commit/d9fad0e052797812c363679886ebb59eae64ba8c
+[seqProc]: https://github.com/jeremyevans/sequel/commit/7215da72a87f521e442327fd271899ab75198c17
+[seqPrep]: https://github.com/jeremyevans/sequel/commit/bfec0c99c2e29cfc8787b80b62f16867fef4a575
+[xLink]: https://github.com/sferik/x-cli/commit/9f52a2b54e5ad9a6e5b9b93f3240350b1f7f0024
+[xOut]: https://github.com/sferik/x-cli/commit/1de1076ecffbba9a267c7d137d2568142ed9a37a
+[cwCommit]: https://github.com/carrierwaveuploader/carrierwave/commit/9276e3f8bca2263fac07aee4f81d86eead442b07
+[lobRedirect]: https://github.com/lobsters/lobsters/commit/774bc08f12c41b77bdbc7622efcee1c388ae9f62
+[lobTls]: https://github.com/lobsters/lobsters/commit/9ca4a7da277b6a5401c1662c9f0ece73db57be1a
+[vernHtml]: https://github.com/jhawthorn/vernier/commit/1430a705596c12553179fea36e62333520203675
+[vernName]: https://github.com/jhawthorn/vernier/commit/c00d44618e7df3ec9521fe7516bffe598ca6b946
+[cwPR]: https://github.com/carrierwaveuploader/carrierwave/pull/2838
+[fastRel]: https://github.com/fastlane/fastlane/releases/tag/2.243.1
+[vernRel]: https://github.com/jhawthorn/vernier/releases/tag/v1.13.1

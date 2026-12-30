@@ -1,10 +1,14 @@
 # 开源安全研究作品集
 
-**Yankun Zhang**（[@Zykis1024](https://github.com/Zykis1024)） · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
+**张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**20 个问题获上游公开致谢** · **10 项 GitHub Reporter 署名（已接受）** · **6 项公开 CVE 案例** · **[3 篇个人 Gist][gists] 获 CVE 记录引用**
+**30 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-![按风险等级统计。Reporter 署名公告共 10 份，高危 1、中危 3、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
+上游公开致谢覆盖 **35 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
+
+![35 项公开致谢按主要出处分为公告 16、发布说明或变更日志 5、合并请求 2、提交说明 12。30 项报告中，注入与转义 12、请求目标与信任边界 6、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
+
+[查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
 ## GitHub 安全公告署名 · Reporter
 
@@ -21,18 +25,41 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 | 1 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 | 1 |
 
-这 10 份公告覆盖 **16 个问题**。HTTP.rb 的两份公告各列 4 个问题。图表按公告统计，每份只计一次，等级取自维护者公告。截至 2026-12-28，仅两份 Upright 公告列有 CVE 编号。
+![按风险等级统计。Reporter 署名公告共 10 份，高危 1、中危 3、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
 
-## 发布说明与变更日志中另获致谢的 4 个问题
+HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用维护者评级。右图按 CVE 编号计数。截至 2026-12-30，仅两份 Upright 公告列有 CVE 编号。
 
-| 修复版本 | 问题 | 上游署名 |
-| --- | --- | --- |
-| [Gollum 6.1.1][gollum611] | Overview 页面输出转义不完整 | 张延坤（Yankun Zhang，@Zykis1024） |
-| [Gollum 6.1.1][gollum611] | RSS 订阅内容输出转义不完整 | 张延坤（Yankun Zhang，@Zykis1024） |
-| [Thredded 2.1.1][thredded211] | [被封禁用户仍可发起私密话题][thredded1036] | Yanxiang Ma |
-| [AnyStyle 1.7.0][anyStyle170] | PDF 文本提取过程中的命令注入 | Yanxiang Ma |
+<a name="reports"></a>
 
-我也使用 **Yanxiang Ma** 报告问题。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 对 3 个问题一并致谢，其中 2 个已列入上方公告表，这里只计第 3 个。本表 4 项单独统计，不计入 Reporter 署名或 CVE 数量。
+## 其他公开致谢的 14 项报告
+
+| 项目 | 上游记录与问题 | 署名 | 项数 |
+| --- | --- | --- | ---: |
+| Fastlane | [PR #30909][fastPR] 记录文档页面 HTML 注入，[2.243.1][fastRel] 收录修复 | @Zykis1024 | 1 |
+| Hashie | [PR #688][hashPR] 处理自引用数据转换时的栈溢出 | @Zykis1024 | 1 |
+| BinData | [变更日志][binLog] 记录缓冲区解析卡住的问题，正式发版待核实 | Yankun Zhang | 1 |
+| X CLI | [链接目标选择][xLink]、[终端控制字符处理][xOut]。后者覆盖两个客户端，只计一次 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
+| Lobsters | [开放重定向][lobRedirect]、[TLS 证书校验][lobTls] | Yanxiang Ma | 2 |
+| Vernier | [HTML 文件名转义][vernHtml]、[下载文件名处理][vernName]，均已进入 [1.13.1][vernRel] | Yanxiang Ma | 2 |
+| Sequel | [适配器加载路径限制][seqPath] | Yankun Zhang | 1 |
+| Gollum | [6.1.1][gollum611] 中 Overview 页面和 RSS 内容的输出转义 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
+| Thredded | [2.1.1][thredded211] 中[被封禁用户发起私密话题][thredded1036]的权限问题 | Yanxiang Ma | 1 |
+| AnyStyle | [1.7.0][anyStyle170] 中 PDF 文本提取过程的命令注入 | Yanxiang Ma | 1 |
+
+部分报告使用我的昵称 **燕相马（Yanxiang Ma）**。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 另外两项已计入公告表。报告数以公开致谢为依据，不代表各项目都认定了独立漏洞或分配了 CVE。
+
+<a name="hardening"></a>
+
+## 安全加固 · 5 项
+
+| 项目 | 维护者记录的改进 | 公开署名 | 项数 |
+| --- | --- | --- | ---: |
+| Sequel | 为四类 SQL 名称或标识添加引号，涉及 [H2 事务标识][seqH2]、[SQL Anywhere 表名][seqSA]、[MySQL 存储过程名][seqProc]和[预处理语句名][seqPrep] | Yankun Zhang | 4 |
+| CarrierWave | [PR #2838][cwPR] 防止元数据中的文件名指向存储目录之外，与[合并提交][cwCommit]计为同一项 | Yankun Zhang | 1 |
+
+维护者将这些改动定为加固或明确排除独立安全问题。我的贡献是报告问题，修复归上游。这 5 项单列，不计入漏洞报告、公告或 CVE 数量。
+
+<a name="cases"></a>
 
 ## CVE 案例与技术报告
 
@@ -101,10 +128,12 @@
 | 09-08、09-18 | RubyLLM 发布[候选版 2.0.0.rc1][rc] 和[正式版 2.0.0][stable]，均含 08-17 的三项修复。 |
 | 09-29、10-02 | CVE Program 于 09-29 公开 [67987][cve87] 和 [67993][cve93]，于 10-02 公开 [67989][cve89]。 |
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
+| 12-20 | Fastlane 合并 [#30909][fastPR]，Hashie 合并 [#688][hashPR]，两份 PR 均列出 @Zykis1024。 |
 | 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
 | 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
 | 12-26 | [Thredded 2.1.1][thredded211] 对 3 个问题一并致谢，其中[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]有独立公告。[AnyStyle 1.7.0 更新日志][anyStyle170]记录了 PDF 转换问题的报告者。 |
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
+| 12-29 | [Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -163,3 +192,21 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
+[fastPR]: https://github.com/fastlane/fastlane/pull/30909
+[hashPR]: https://github.com/hashie/hashie/pull/688
+[binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
+[seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
+[seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627
+[seqSA]: https://github.com/jeremyevans/sequel/commit/d9fad0e052797812c363679886ebb59eae64ba8c
+[seqProc]: https://github.com/jeremyevans/sequel/commit/7215da72a87f521e442327fd271899ab75198c17
+[seqPrep]: https://github.com/jeremyevans/sequel/commit/bfec0c99c2e29cfc8787b80b62f16867fef4a575
+[xLink]: https://github.com/sferik/x-cli/commit/9f52a2b54e5ad9a6e5b9b93f3240350b1f7f0024
+[xOut]: https://github.com/sferik/x-cli/commit/1de1076ecffbba9a267c7d137d2568142ed9a37a
+[cwCommit]: https://github.com/carrierwaveuploader/carrierwave/commit/9276e3f8bca2263fac07aee4f81d86eead442b07
+[lobRedirect]: https://github.com/lobsters/lobsters/commit/774bc08f12c41b77bdbc7622efcee1c388ae9f62
+[lobTls]: https://github.com/lobsters/lobsters/commit/9ca4a7da277b6a5401c1662c9f0ece73db57be1a
+[vernHtml]: https://github.com/jhawthorn/vernier/commit/1430a705596c12553179fea36e62333520203675
+[vernName]: https://github.com/jhawthorn/vernier/commit/c00d44618e7df3ec9521fe7516bffe598ca6b946
+[cwPR]: https://github.com/carrierwaveuploader/carrierwave/pull/2838
+[fastRel]: https://github.com/fastlane/fastlane/releases/tag/2.243.1
+[vernRel]: https://github.com/jhawthorn/vernier/releases/tag/v1.13.1
