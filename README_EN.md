@@ -2,11 +2,11 @@
 
 **Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**30 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
+**32 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
 
-Upstream projects publicly credited **35 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
+Upstream projects publicly credited **37 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
 
-![35 credits by primary source. Advisories 16, release notes or changelogs 5, pull requests 2, commits 12. The 30 reports cover injection and escaping 12, destinations and trust 6, access control and CSRF 5, availability 5, and paths 2. Five hardening contributions are counted separately.](assets/contributions.en.svg)
+![37 credits by primary source. Advisories 16, release notes or changelogs 7, pull requests 2, commits 12. The 32 reports cover injection and escaping 13, destinations and trust 7, access control and CSRF 5, availability 5, and paths 2. Five hardening contributions are counted separately.](assets/contributions.en.svg)
 
 [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
@@ -27,11 +27,11 @@ Upstream projects publicly credited **35 contributions**. Each counts once in th
 
 ![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
-Each HTTP.rb advisory covers four issues. The left chart counts advisories by maintainer severity. The right chart counts distinct CVE IDs. Only the two Upright advisories list CVE IDs as of December 30, 2026.
+Each HTTP.rb advisory covers four issues. The left chart counts advisories by maintainer severity. The right chart counts distinct CVE IDs. Only the two Upright advisories list CVE IDs as of December 31, 2026.
 
 <a name="reports"></a>
 
-## 14 other publicly credited reports
+## 16 other publicly credited reports
 
 | Project | Upstream record and issue | Credited as | Count |
 | --- | --- | --- | ---: |
@@ -45,6 +45,7 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 | Gollum | Output escaping in the Overview page and RSS feed in [6.1.1][gollum611] | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
 | Thredded | [Blocked users could start private topics][thredded1036], addressed in [2.1.1][thredded211] | Yanxiang Ma | 1 |
 | AnyStyle | Command injection during PDF text extraction in [1.7.0][anyStyle170] | Yanxiang Ma | 1 |
+| md2key | The [0.10.3 changelog][md2keyLog] credits two reports covering command injection in code block language tags and unsafe YAML configuration loading on older Ruby versions. | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
 
 I submitted some reports under my nickname, **Yanxiang Ma (燕相马)**. The [SimpleCov release notes][simplecov133] link that name to @Zykis1024. Two other Thredded reports already appear in the advisory table. These counts reflect public acknowledgements. Projects may differ in whether they consider a report a distinct vulnerability or assign a CVE.
 
@@ -134,6 +135,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Dec 26 | [Thredded 2.1.1][thredded211] credited all three reports, including [private post access][threddedPosts] and [topic moderation][threddedFlags]. The [AnyStyle 1.7.0 changelog][anyStyle170] credited the PDF conversion report. |
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
 | Dec 29 | [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
+| Dec 30 | md2key added individual credits for both reports to the [0.10.3 changelog][md2keyLog]. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -190,6 +192,7 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
 [gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[md2keyLog]: https://github.com/k0kubun/md2key/blob/046f06715ec5b4f59082a351d9835bd33fff1774/CHANGELOG.md#L1-L6
 [thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md

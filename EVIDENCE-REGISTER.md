@@ -2,12 +2,12 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [公开来源](SOURCES.md) · [核验方法](methodology/evidence-validation.md)
 
-**张延坤（Yankun Zhang，@Zykis1024）** · 署名复核 2026-12-30 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
+**张延坤（Yankun Zhang，@Zykis1024）** · 署名复核 2026-12-31 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
 
 | 核验项目 | 数量 |
 |---|---:|
-| 上游公开致谢的贡献（去重） | **35** |
-| 其中，漏洞与安全问题报告 | **30** |
+| 上游公开致谢的贡献（去重） | **37** |
+| 其中，漏洞与安全问题报告 | **32** |
 | 其中，安全加固 | **5** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **10** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
@@ -40,21 +40,21 @@
 
 ## 公开致谢如何计数
 
-截至 2026-12-30，**30 项报告 + 5 项加固 = 35 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 35 项相加。
+截至 2026-12-31，**32 项报告 + 5 项加固 = 37 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 37 项相加。
 
 | 主证据 | 报告 | 加固 | 合计 |
 | --- | ---: | ---: | ---: |
 | GitHub 项目安全公告 | 16 | 0 | 16 |
-| 发布说明或变更日志 | 5 | 0 | 5 |
+| 发布说明或变更日志 | 7 | 0 | 7 |
 | 合并请求（PR） | 2 | 0 | 2 |
 | 提交说明 | 7 | 5 | 12 |
-| **合计** | **30** | **5** | **35** |
+| **合计** | **32** | **5** | **37** |
 
 每项选取一份列有报告者的原始记录作为主证据。同一记录明确列出多个问题时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
 
 ### 已收录的公告与版本致谢
 
-两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 4 项。
+两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 6 项。
 
 | 公开出处 | 署名与范围 | 已计入公告的问题数 | 另计问题数 |
 | --- | --- | ---: | ---: |
@@ -62,6 +62,7 @@
 | [Thredded 2.1.1][thredded211] | Yanxiang Ma，覆盖三项。另计[被封禁用户发起私密话题][thredded1036] | 2 | 1 |
 | [AnyStyle 1.7.0][anyStyle170] | Yanxiang Ma，PDF 文本提取命令注入 | 0 | 1 |
 | [Gollum 6.1.1][gollum611] | 张延坤（Yankun Zhang，@Zykis1024），Security 下的 Overview 与 RSS 两项转义修复 | 0 | 2 |
+| [md2key 0.10.3][md2keyLog] | 张延坤（Yankun Zhang，@Zykis1024）。命令注入和 YAML 配置加载各有一行报告者署名 | 0 | 2 |
 
 本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
 
@@ -93,8 +94,8 @@
 
 | 问题类型 | 数量 | 对应报告 |
 | --- | ---: | --- |
-| 注入与输出转义 | 12 | HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项 |
-| 请求目标与信任边界 | 6 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项 |
+| 注入与输出转义 | 13 | HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
+| 请求目标与信任边界 | 7 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
 | 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
 | 可用性 | 5 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData |
 | 路径处理 | 2 | SimpleCov 结果路径，Sequel 适配器路径 |
@@ -252,6 +253,7 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
 [gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[md2keyLog]: https://github.com/k0kubun/md2key/blob/046f06715ec5b4f59082a351d9835bd33fff1774/CHANGELOG.md#L1-L6
 [thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md

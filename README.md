@@ -2,11 +2,11 @@
 
 **张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**30 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
+**32 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-上游公开致谢覆盖 **35 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
+上游公开致谢覆盖 **37 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
 
-![35 项公开致谢按主要出处分为公告 16、发布说明或变更日志 5、合并请求 2、提交说明 12。30 项报告中，注入与转义 12、请求目标与信任边界 6、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
+![37 项公开致谢按主要出处分为公告 16、发布说明或变更日志 7、合并请求 2、提交说明 12。32 项报告中，注入与转义 13、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
 
 [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
@@ -27,11 +27,11 @@
 
 ![按风险等级统计。Reporter 署名公告共 10 份，高危 1、中危 3、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
 
-HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用维护者评级。右图按 CVE 编号计数。截至 2026-12-30，仅两份 Upright 公告列有 CVE 编号。
+HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用维护者评级。右图按 CVE 编号计数。截至 2026-12-31，仅两份 Upright 公告列有 CVE 编号。
 
 <a name="reports"></a>
 
-## 其他公开致谢的 14 项报告
+## 其他公开致谢的 16 项报告
 
 | 项目 | 上游记录与问题 | 署名 | 项数 |
 | --- | --- | --- | ---: |
@@ -45,6 +45,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | Gollum | [6.1.1][gollum611] 中 Overview 页面和 RSS 内容的输出转义 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
 | Thredded | [2.1.1][thredded211] 中[被封禁用户发起私密话题][thredded1036]的权限问题 | Yanxiang Ma | 1 |
 | AnyStyle | [1.7.0][anyStyle170] 中 PDF 文本提取过程的命令注入 | Yanxiang Ma | 1 |
+| md2key | [0.10.3 变更日志][md2keyLog] 分别致谢代码块语言标记的命令注入和旧版 Ruby 上的 YAML 配置加载问题 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
 
 部分报告使用我的昵称 **燕相马（Yanxiang Ma）**。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 另外两项已计入公告表。报告数以公开致谢为依据，不代表各项目都认定了独立漏洞或分配了 CVE。
 
@@ -134,6 +135,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 12-26 | [Thredded 2.1.1][thredded211] 对 3 个问题一并致谢，其中[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]有独立公告。[AnyStyle 1.7.0 更新日志][anyStyle170]记录了 PDF 转换问题的报告者。 |
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
 | 12-29 | [Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
+| 12-30 | md2key 在 [0.10.3 变更日志][md2keyLog]中为两项报告分别补充署名。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -188,6 +190,7 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
 [gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[md2keyLog]: https://github.com/k0kubun/md2key/blob/046f06715ec5b4f59082a351d9835bd33fff1774/CHANGELOG.md#L1-L6
 [thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md

@@ -33,6 +33,7 @@
 | Thredded | [v2.1.1 发布说明][thredded211] · [变更日志][threddedLog] · [PR #1036][thredded1036] | 发布说明末尾对三项报告一并致谢。PR 仅用于定位其中的私密话题创建权限修复。 |
 | AnyStyle | [v1.7.0 HISTORY.md][anyStyle170] | 1.7.0 首条变更在 PDF 文本提取修复旁注明报告者。 |
 | Gollum | [v6.1.1 发布说明][gollum611] | Security 栏中英文姓名及账号下方列出 Overview 和 RSS 两项。 |
+| md2key | [v0.10.3 变更日志][md2keyLog] | 第 4、6 行分别列出两项报告的中英文姓名和 GitHub 账号。 |
 
 ## 其他上游署名与加固记录
 
@@ -189,6 +190,7 @@
 [threddedFlags]: https://github.com/thredded/thredded/security/advisories/GHSA-pcm6-95r6-wg8g
 [parallelTests]: https://github.com/grosser/parallel_tests/security/advisories/GHSA-g4p8-x73g-cww2
 [gollum611]: https://github.com/gollum/gollum/releases/tag/v6.1.1
+[md2keyLog]: https://github.com/k0kubun/md2key/blob/046f06715ec5b4f59082a351d9835bd33fff1774/CHANGELOG.md#L1-L6
 [thredded211]: https://github.com/thredded/thredded/releases/tag/v2.1.1
 [thredded1036]: https://github.com/thredded/thredded/pull/1036
 [anyStyle170]: https://github.com/inukshuk/anystyle/blob/v1.7.0/HISTORY.md

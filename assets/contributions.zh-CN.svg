@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" lang="zh-CN" role="img" aria-labelledby="title desc">
   <title id="title">公开致谢来源与问题分类</title>
-  <desc id="desc">35 项公开致谢按主要出处分为公告 16、发布说明或变更日志 5、合并请求 2、提交说明 12。30 项报告中，注入与转义 12、请求目标与信任边界 6、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。</desc>
+  <desc id="desc">37 项公开致谢按主要出处分为公告 16、发布说明或变更日志 7、合并请求 2、提交说明 12。32 项报告中，注入与转义 13、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。</desc>
   <style>
     text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2328; }
     .head { font-size: 19px; font-weight: 600; }
@@ -21,9 +21,9 @@
   </style>
   <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V268"/>
   <text class="head" x="2" y="29">公开致谢来源</text>
-  <text class="number" x="431" y="29">35</text>
+  <text class="number" x="431" y="29">37</text>
   <text class="head" x="480" y="29">报告涉及的问题类型</text>
-  <text class="number" x="917" y="29">30</text>
+  <text class="number" x="917" y="29">32</text>
   <g transform="translate(0 75)">
     <text x="2" y="6">项目安全公告</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
@@ -40,8 +40,8 @@
   <g transform="translate(0 161)">
     <text x="2" y="6">发版或变更日志</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
-    <rect class="report" x="169" y="-7" width="70" height="14"/>
-    <text class="number" x="431" y="6">5</text>
+    <rect class="report" x="169" y="-7" width="98" height="14"/>
+    <text class="number" x="431" y="6">7</text>
   </g>
   <g transform="translate(0 204)">
     <text x="2" y="6">合并请求</text>
@@ -53,34 +53,34 @@
     <text x="480" y="6">注入与输出转义</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
     <rect class="report" x="686" y="-7" width="192" height="14"/>
-    <text class="number" x="917" y="6">12</text>
+    <text class="number" x="917" y="6">13</text>
   </g>
   <g transform="translate(0 118)">
     <text x="480" y="6">请求目标与信任边界</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="96" height="14"/>
-    <text class="number" x="917" y="6">6</text>
+    <rect class="report" x="686" y="-7" width="103.38" height="14"/>
+    <text class="number" x="917" y="6">7</text>
   </g>
   <g transform="translate(0 161)">
     <text x="480" y="6">访问控制与 CSRF</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="80" height="14"/>
+    <rect class="report" x="686" y="-7" width="73.85" height="14"/>
     <text class="number" x="917" y="6">5</text>
   </g>
   <g transform="translate(0 204)">
     <text x="480" y="6">可用性</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="80" height="14"/>
+    <rect class="report" x="686" y="-7" width="73.85" height="14"/>
     <text class="number" x="917" y="6">5</text>
   </g>
   <g transform="translate(0 247)">
     <text x="480" y="6">路径处理</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="32" height="14"/>
+    <rect class="report" x="686" y="-7" width="29.54" height="14"/>
     <text class="number" x="917" y="6">2</text>
   </g>
   <rect class="report" x="3" y="241" width="12" height="12"/>
-  <text class="key" x="24" y="253">问题报告 30</text>
+  <text class="key" x="24" y="253">问题报告 32</text>
   <rect class="hardening" x="169" y="241" width="12" height="12"/>
   <text class="key" x="190" y="253">安全加固 5</text>
 </svg>
