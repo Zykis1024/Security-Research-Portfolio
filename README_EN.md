@@ -2,11 +2,11 @@
 
 **Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**32 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
+**33 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
 
-Upstream projects publicly credited **37 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
+Upstream projects publicly credited **38 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
 
-![37 credits by primary source. Advisories 16, release notes or changelogs 7, pull requests 2, commits 12. The 32 reports cover injection and escaping 13, destinations and trust 7, access control and CSRF 5, availability 5, and paths 2. Five hardening contributions are counted separately.](assets/contributions.en.svg)
+![38 credits by primary source. Advisories 16, release notes or changelogs 7, pull requests 3, commits 12. The 33 reports cover injection and escaping 13, destinations and trust 7, access control and CSRF 5, availability 5, and paths 3. Five hardening contributions are counted separately.](assets/contributions.en.svg)
 
 [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
@@ -31,12 +31,13 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 
 <a name="reports"></a>
 
-## 16 other publicly credited reports
+## 17 other publicly credited reports
 
 | Project | Upstream record and issue | Credited as | Count |
 | --- | --- | --- | ---: |
 | Fastlane | [PR #30909][fastPR] credits the report of HTML injection in documentation. [2.243.1][fastRel] includes the fix. | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] addresses a stack overflow when converting self-referential data. | @Zykis1024 | 1 |
+| Bridgetown | [PR #1140][bridgePR] corrected absolute path handling in `RepoOrigin`. The fix shipped in [2.2.3][bridgeRel]. | Yanxiang Ma (@Zykis1024) | 1 |
 | BinData | The [changelog][binLog] credits a report of a hang during buffer parsing. A fixed release is unconfirmed. | Yankun Zhang | 1 |
 | X CLI | [Link destination selection][xLink] and [terminal control characters][xOut]. The latter counts once across two clients. | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
 | Lobsters | [Open redirect][lobRedirect] and [TLS certificate verification][lobTls] | Yanxiang Ma | 2 |
@@ -131,6 +132,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
 | Dec 20 | Fastlane merged [#30909][fastPR] and Hashie merged [#688][hashPR]. Both credit @Zykis1024. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
+| Dec 23 | Bridgetown thanked Yanxiang Ma (@Zykis1024) for the disclosure in [PR #1140][bridgePR] and listed the account in the [2.2.3 release notes][bridgeRel]. |
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
 | Dec 26 | [Thredded 2.1.1][thredded211] credited all three reports, including [private post access][threddedPosts] and [topic moderation][threddedFlags]. The [AnyStyle 1.7.0 changelog][anyStyle170] credited the PDF conversion report. |
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
@@ -199,6 +201,8 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
+[bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
 [seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
 [seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627

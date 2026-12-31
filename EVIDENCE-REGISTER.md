@@ -6,8 +6,8 @@
 
 | 核验项目 | 数量 |
 |---|---:|
-| 上游公开致谢的贡献（去重） | **37** |
-| 其中，漏洞与安全问题报告 | **32** |
+| 上游公开致谢的贡献（去重） | **38** |
+| 其中，漏洞与安全问题报告 | **33** |
 | 其中，安全加固 | **5** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **10** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
@@ -40,15 +40,15 @@
 
 ## 公开致谢如何计数
 
-截至 2026-12-31，**32 项报告 + 5 项加固 = 37 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 37 项相加。
+截至 2026-12-31，**33 项报告 + 5 项加固 = 38 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 38 项相加。
 
 | 主证据 | 报告 | 加固 | 合计 |
 | --- | ---: | ---: | ---: |
 | GitHub 项目安全公告 | 16 | 0 | 16 |
 | 发布说明或变更日志 | 7 | 0 | 7 |
-| 合并请求（PR） | 2 | 0 | 2 |
+| 合并请求（PR） | 3 | 0 | 3 |
 | 提交说明 | 7 | 5 | 12 |
-| **合计** | **32** | **5** | **37** |
+| **合计** | **33** | **5** | **38** |
 
 每项选取一份列有报告者的原始记录作为主证据。同一记录明确列出多个问题时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
 
@@ -66,14 +66,15 @@
 
 本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
 
-### PR、提交与变更日志中的另 15 项致谢
+### PR、提交与变更日志中的另 16 项致谢
 
-以下 15 项分属 8 个项目。公开页面写明账号的，直接按账号匹配。仅列姓名的，同时核对本人确认或原报告归属。**Sequel 的 5 项和 Vernier 的 2 项由本人确认归属**，上游仅列姓名，未直接关联 GitHub 账号。表中署名描述报告贡献，不推定修复作者、CVE Finder 或 GitHub Reporter 身份。
+以下 16 项分属 9 个项目。公开页面写明账号的，直接按账号匹配。仅列姓名的，同时核对本人确认或原报告归属。**Sequel 的 5 项和 Vernier 的 2 项由本人确认归属**，上游仅列姓名，未直接关联 GitHub 账号。表中署名描述报告贡献，不推定修复作者、CVE Finder 或 GitHub Reporter 身份。
 
 | 项目 | 公开致谢及对应问题 | 上游列名 | 分类 | 统计依据 |
 | --- | --- | --- | --- | --- |
 | Fastlane | [文档页面 HTML 注入][fastPR] | @Zykis1024 | 报告 | PR 正文署名，[2.243.1][fastRel] 是发行证据 |
 | Hashie | [自引用数据转换的栈溢出][hashPR] | @Zykis1024 | 报告 | PR 明确注明报告账号 |
+| Bridgetown | [`RepoOrigin` 绝对路径处理][bridgePR] | Yanxiang Ma / @Zykis1024 | 报告 | PR 明确致谢披露者，与 [2.2.3 发布说明][bridgeRel] 合计一次 |
 | BinData | [缓冲区解析挂起][binLog] | Yankun Zhang | 报告 | 变更日志列名，版本日期仍为占位符 |
 | X CLI | [链接打开目标][xLink] | 张延坤 / Yankun Zhang / @Zykis1024 | 报告 | 提交列出双语姓名和主页 |
 | X CLI | [终端控制字符处理][xOut] | 张延坤 / Yankun Zhang / @Zykis1024 | 报告 | 同一处理覆盖两个客户端，计一项 |
@@ -98,7 +99,7 @@
 | 请求目标与信任边界 | 7 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
 | 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
 | 可用性 | 5 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData |
-| 路径处理 | 2 | SimpleCov 结果路径，Sequel 适配器路径 |
+| 路径处理 | 3 | SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
 
 ## CVE 核验总表
 
@@ -260,6 +261,8 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
+[bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
 [seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
 [seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627

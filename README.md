@@ -2,11 +2,11 @@
 
 **张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**32 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
+**33 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-上游公开致谢覆盖 **37 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
+上游公开致谢覆盖 **38 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
 
-![37 项公开致谢按主要出处分为公告 16、发布说明或变更日志 7、合并请求 2、提交说明 12。32 项报告中，注入与转义 13、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 2。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
+![38 项公开致谢按主要出处分为公告 16、发布说明或变更日志 7、合并请求 3、提交说明 12。33 项报告中，注入与转义 13、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 3。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
 
 [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
@@ -31,12 +31,13 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 
 <a name="reports"></a>
 
-## 其他公开致谢的 16 项报告
+## 其他公开致谢的 17 项报告
 
 | 项目 | 上游记录与问题 | 署名 | 项数 |
 | --- | --- | --- | ---: |
 | Fastlane | [PR #30909][fastPR] 记录文档页面 HTML 注入，[2.243.1][fastRel] 收录修复 | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] 处理自引用数据转换时的栈溢出 | @Zykis1024 | 1 |
+| Bridgetown | [PR #1140][bridgePR] 修正了 `RepoOrigin` 对绝对路径的处理，随 [2.2.3][bridgeRel] 发布 | Yanxiang Ma（@Zykis1024） | 1 |
 | BinData | [变更日志][binLog] 记录缓冲区解析卡住的问题，正式发版待核实 | Yankun Zhang | 1 |
 | X CLI | [链接目标选择][xLink]、[终端控制字符处理][xOut]。后者覆盖两个客户端，只计一次 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
 | Lobsters | [开放重定向][lobRedirect]、[TLS 证书校验][lobTls] | Yanxiang Ma | 2 |
@@ -131,6 +132,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
 | 12-20 | Fastlane 合并 [#30909][fastPR]，Hashie 合并 [#688][hashPR]，两份 PR 均列出 @Zykis1024。 |
 | 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
+| 12-23 | Bridgetown 在 [PR #1140][bridgePR] 中致谢 Yanxiang Ma（@Zykis1024），并在 [2.2.3 发布说明][bridgeRel] 中列出该账号。 |
 | 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
 | 12-26 | [Thredded 2.1.1][thredded211] 对 3 个问题一并致谢，其中[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]有独立公告。[AnyStyle 1.7.0 更新日志][anyStyle170]记录了 PDF 转换问题的报告者。 |
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
@@ -197,6 +199,8 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
+[bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
 [seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
 [seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627

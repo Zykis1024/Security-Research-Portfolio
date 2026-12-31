@@ -43,6 +43,7 @@
 | --- | --- | --- |
 | Fastlane | [PR #30909][fastPR] · [2.243.1][fastRel] | PR 的 Problem 段列出 @Zykis1024。发布说明以 PR 编号对应，修复作者另列。 |
 | Hashie | [PR #688][hashPR] | 说明正文的报告者账号。 |
+| Bridgetown | [PR #1140][bridgePR] · [2.2.3 发布说明][bridgeRel] | PR 正文致谢 Yanxiang Ma（@Zykis1024）的披露，发布说明将账号与同一 PR 关联。 |
 | BinData | [ChangeLog.rdoc 第 5 行][binLog] | 以固定提交为准，列明 Yankun Zhang。该条目不证明版本已发布。 |
 | X CLI | [链接目标][xLink] · [终端输出][xOut] | 两份提交末尾均含双语姓名及 GitHub 主页，第二份覆盖两个客户端。 |
 | Lobsters | [重定向][lobRedirect] · [证书校验][lobTls] | 提交说明以 Yanxiang Ma 致谢。 |
@@ -198,6 +199,8 @@
 [threddedLog]: https://github.com/thredded/thredded/blob/v2.1.1/CHANGELOG.md
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
+[bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
 [seqPath]: https://github.com/jeremyevans/sequel/commit/995c5683552fbe1ee15be005456368cad6078060
 [seqH2]: https://github.com/jeremyevans/sequel/commit/99aa56cf54acd38217af06091197ccd35f647627
