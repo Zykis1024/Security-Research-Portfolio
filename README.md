@@ -2,11 +2,11 @@
 
 **张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**36 项获致谢的问题报告** · **8 项安全加固** · **12 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
+**41 项获致谢的问题报告** · **8 项安全加固** · **12 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-上游公开致谢共 **44 项贡献**，每项只计一次。12 份 GitHub 安全公告将我列为 Reporter，覆盖 18 项报告。[HTMLProofer 公告正文][htmlProofer]另致谢了 1 项报告。CVE 官方记录还引用了我的 [3 篇公开 Gist][gists]。
+上游公开致谢共 **49 项贡献**，每项只计一次。12 份 GitHub 安全公告将我列为 Reporter，覆盖 18 项报告。[HTMLProofer 公告正文][htmlProofer]另致谢了 1 项报告。CVE 官方记录还引用了我的 [3 篇公开 Gist][gists]。
 
-![44 项公开致谢按主要出处分为公告 19、发布说明或变更日志 8、合并请求 5、提交说明 12。36 项报告中，注入与转义 14、请求目标与信任边界 7、可用性 6、访问控制与 CSRF 5、路径处理 4。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
+![49 项公开致谢按主要出处分为公告 19、提交说明 12、发布说明或变更日志 8、合并请求 5、GitHub Issue 5。41 项报告中，注入与转义 16、请求目标与信任边界 8、可用性 7、访问控制与 CSRF 5、路径处理 5。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
 
 [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
@@ -33,10 +33,11 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 
 <a name="reports"></a>
 
-## 其他公开致谢的 18 项报告
+## 其他公开致谢的 23 项报告
 
 | 项目 | 上游记录与问题 | 署名 | 项数 |
 | --- | --- | --- | ---: |
+| Asciidoctor Diagram | SERVER 模式下的[工具路径来源][diagram521]与[渲染服务器地址来源][diagram522]、[可选 Sinatra 服务的输入大小限制][diagram523]、[SVG 脚本处理][diagram524]、[Java 渲染服务请求头中的换行符][diagram525] | 张延坤（Yankun Zhang，@Zykis1024） | 5 |
 | HTMLProofer | [公告正文][htmlProofer]致谢我报告的 PDF 检查中断问题。我提供的路径线索还帮助维护者发现了本地文件读取问题。 | Yanxiang Ma | 1 |
 | Fastlane | [PR #30909][fastPR] 记录文档页面 HTML 注入，[2.243.1][fastRel] 收录修复 | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] 处理自引用数据转换时的栈溢出 | @Zykis1024 | 1 |
@@ -50,6 +51,8 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | Thredded | [2.1.1][thredded211] 中[被封禁用户发起私密话题][thredded1036]的权限问题 | Yanxiang Ma | 1 |
 | AnyStyle | [1.7.0][anyStyle170] 中 PDF 文本提取过程的命令注入 | Yanxiang Ma | 1 |
 | md2key | [0.10.3 变更日志][md2keyLog] 分别致谢代码块语言标记的命令注入和旧版 Ruby 上的 YAML 配置加载问题 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
+
+Asciidoctor Diagram 项目成员在 5 个公开 Issue 中逐项致谢。截至 2027-01-01，五项均为 Open，计入问题报告。详见[署名与修复计划](EVIDENCE-REGISTER.md#diagram)。
 
 部分报告使用我的昵称 **燕相马（Yanxiang Ma）**。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 另外两项已计入公告表。报告数以公开致谢为依据，不代表各项目都认定了独立漏洞或分配了 CVE。
 
@@ -143,7 +146,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
 | 12-29 | HTMLProofer 在[安全公告][htmlProofer]中致谢 Yanxiang Ma。[Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
 | 12-30 | md2key 在 [0.10.3 变更日志][md2keyLog]中为两项报告分别补充署名。 |
-| 12-31 | Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
+| 12-31 | Asciidoctor Diagram 公开[五项报告及改进计划](SOURCES.md#diagram)。Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -206,6 +209,11 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
+[diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
+[diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523
+[diagram524]: https://github.com/asciidoctor/asciidoctor-diagram/issues/524
+[diagram525]: https://github.com/asciidoctor/asciidoctor-diagram/issues/525
 [htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689

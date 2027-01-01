@@ -2,11 +2,11 @@
 
 **Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**36 credited issue reports** · **8 hardening contributions** · **12 accepted Reporter credits** · **6 CVE cases**
+**41 credited issue reports** · **8 hardening contributions** · **12 accepted Reporter credits** · **6 CVE cases**
 
-Upstream projects publicly credited **44 contributions**, each counted once. Twelve GitHub advisories list me as Reporter for 18 issues. [HTMLProofer][htmlProofer] acknowledges one more report in the advisory text. CVE records also cite [three of my public Gists][gists].
+Upstream projects publicly credited **49 contributions**, each counted once. Twelve GitHub advisories list me as Reporter for 18 issues. [HTMLProofer][htmlProofer] acknowledges one more report in the advisory text. CVE records also cite [three of my public Gists][gists].
 
-![44 credits by primary source. Advisories 19, release notes or changelogs 8, pull requests 5, commits 12. The 36 reports cover injection and escaping 14, destinations and trust 7, availability 6, access control and CSRF 5, and paths 4. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
+![49 credits by primary source. Advisories 19, commits 12, release notes or changelogs 8, pull requests 5, GitHub issues 5. The 41 reports cover injection and escaping 16, destinations and trust 8, availability 7, access control and CSRF 5, and paths 5. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
 
 [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
@@ -33,10 +33,11 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 
 <a name="reports"></a>
 
-## 18 other publicly credited reports
+## 23 other publicly credited reports
 
 | Project | Upstream record and issue | Credited as | Count |
 | --- | --- | --- | ---: |
+| Asciidoctor Diagram | SERVER mode settings for [tool paths][diagram521] and [rendering server URLs][diagram522], [input limits for the optional Sinatra server][diagram523], [SVG script handling][diagram524], and [line breaks in headers sent to the Java renderer][diagram525] | 张延坤 (Yankun Zhang, @Zykis1024) | 5 |
 | HTMLProofer | The [advisory][htmlProofer] credits my report of a PDF processing failure. A path issue I reported also helped the maintainers uncover a local file read. | Yanxiang Ma | 1 |
 | Fastlane | [PR #30909][fastPR] credits the report of HTML injection in documentation. [2.243.1][fastRel] includes the fix. | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] addresses a stack overflow when converting self-referential data. | @Zykis1024 | 1 |
@@ -50,6 +51,8 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 | Thredded | [Blocked users could start private topics][thredded1036], addressed in [2.1.1][thredded211] | Yanxiang Ma | 1 |
 | AnyStyle | Command injection during PDF text extraction in [1.7.0][anyStyle170] | Yanxiang Ma | 1 |
 | md2key | The [0.10.3 changelog][md2keyLog] credits two reports covering command injection in code block language tags and unsafe YAML configuration loading on older Ruby versions. | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
+
+An Asciidoctor Diagram project member credited each report in a separate public issue. All five were open on Jan 1, 2027. See the [credit and proposed changes](EVIDENCE-REGISTER.md#diagram).
 
 I submitted some reports under my nickname, **Yanxiang Ma (燕相马)**. The [SimpleCov release notes][simplecov133] link that name to @Zykis1024. Two other Thredded reports already appear in the advisory table. These counts reflect public acknowledgements. Projects may differ in whether they consider a report a distinct vulnerability or assign a CVE.
 
@@ -143,7 +146,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
 | Dec 29 | HTMLProofer thanked Yanxiang Ma in its [security advisory][htmlProofer]. [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
 | Dec 30 | md2key added individual credits for both reports to the [0.10.3 changelog][md2keyLog]. |
-| Dec 31 | Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
+| Dec 31 | Asciidoctor Diagram published [five reports and proposed changes](SOURCES.md#diagram). Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -208,6 +211,11 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
+[diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
+[diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523
+[diagram524]: https://github.com/asciidoctor/asciidoctor-diagram/issues/524
+[diagram525]: https://github.com/asciidoctor/asciidoctor-diagram/issues/525
 [htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689

@@ -6,8 +6,8 @@
 
 | 核验项目 | 数量 |
 |---|---:|
-| 上游公开致谢的贡献（去重） | **44** |
-| 其中，漏洞与安全问题报告 | **36** |
+| 上游公开致谢的贡献（去重） | **49** |
+| 其中，漏洞与安全问题报告 | **41** |
 | 其中，安全加固 | **8** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **12** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
@@ -42,7 +42,7 @@
 
 ## 公开致谢如何计数
 
-截至 2027-01-01，**36 项报告 + 8 项加固 = 44 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 44 项相加。
+截至 2027-01-01，**41 项报告 + 8 项加固 = 49 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 49 项相加。
 
 | 主证据 | 报告 | 加固 | 合计 |
 | --- | ---: | ---: | ---: |
@@ -50,7 +50,8 @@
 | 发布说明或变更日志 | 7 | 1 | 8 |
 | 合并请求（PR） | 3 | 2 | 5 |
 | 提交说明 | 7 | 5 | 12 |
-| **合计** | **36** | **8** | **44** |
+| GitHub Issue | 5 | 0 | 5 |
+| **合计** | **41** | **8** | **49** |
 
 每项选取一份列有报告者的原始记录作为主证据。同一记录明确将多个独立问题归于本人时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
 
@@ -100,17 +101,33 @@
 
 Hashie 的 #689、#690 和 SmarterCSV 的选项校验按公开改动内容保守归为加固。这里的分类仅用于作品集统计，不推定上游确认了独立漏洞。
 
+<a name="diagram"></a>
+
+### Asciidoctor Diagram 的 5 项公开报告
+
+2026-12-31，项目成员 @pepijnve 在五个 Issue 的 Reported by 一栏均列出 **张延坤（Yankun Zhang，@Zykis1024）**。每项对应一项独立的改进计划。#521 与 #522 共享配置读取逻辑，分别涉及本地工具路径和远程渲染地址。按两个不同的配置问题计数。
+
+| 上游记录 | 维护者说明的范围及拟议改动 | 作品集分类 |
+| --- | --- | --- |
+| [#521][diagram521] | SERVER 及更严格模式下，拟仅接受 API 或命令行指定的工具路径。 | 路径处理 |
+| [#522][diagram522] | 同一模式限制下，拟由 API 或命令行指定渲染服务器地址。 | 请求目标与信任边界 |
+| [#523][diagram523] | 拟限制 Sinatra 示例服务接收及解压后的图表源数据大小。仅涉及主动挂载该服务的应用。 | 可用性 |
+| [#524][diagram524] | 拟按安全模式过滤 SVG 脚本等活动内容。SAFE 和 SERVER 模式对交互式嵌入保留例外。 | 注入与输出转义 |
+| [#525][diagram525] | 拟拒绝发往 Java 渲染服务的请求头值中的换行符。上游将范围限定在 API 传入的值。 | 注入与输出转义 |
+
+截至 2027-01-01，五项均为 Open。按公开问题报告计入，未据此认定修复、正式发版、独立漏洞、CVE 编号或 GitHub 安全公告角色。后续同一问题若出现其他出处，合并证据并保留原始署名。其他项目的[交叉证据](SOURCES.md#cross-checks)也沿用此规则。
+
 ### 图表中的问题分类
 
 每项报告按主要问题归入一类，分类用于本作品集，不代表上游 CWE 或 CVSS 评级。HTTP.rb 按两份公告 Summary 中的分项序号核对。安全加固只在左侧来源图中展示。
 
 | 问题类型 | 数量 | 对应报告 |
 | --- | ---: | --- |
-| 注入与输出转义 | 14 | Roo 的 YAML 注入， HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
-| 请求目标与信任边界 | 7 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
-| 可用性 | 6 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData，[HTMLProofer 的 PDF 检查中断][htmlProofer] |
+| 注入与输出转义 | 16 | Asciidoctor Diagram [#524][diagram524] 和 [#525][diagram525]，Roo 的 YAML 注入， HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
+| 请求目标与信任边界 | 8 | Asciidoctor Diagram [#522][diagram522]，HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
+| 可用性 | 7 | Asciidoctor Diagram [#523][diagram523]，HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData，[HTMLProofer 的 PDF 检查中断][htmlProofer] |
 | 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
-| 路径处理 | 4 | Roo 的 ZIP 路径， SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
+| 路径处理 | 5 | Asciidoctor Diagram [#521][diagram521]，Roo 的 ZIP 路径， SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
 
 ## CVE 核验总表
 
@@ -273,6 +290,11 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
+[diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
+[diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523
+[diagram524]: https://github.com/asciidoctor/asciidoctor-diagram/issues/524
+[diagram525]: https://github.com/asciidoctor/asciidoctor-diagram/issues/525
 [htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689

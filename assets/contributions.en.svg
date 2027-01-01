@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" lang="en" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="314" viewBox="0 0 920 314" lang="en" role="img" aria-labelledby="title desc">
   <title id="title">Public acknowledgements and issue categories</title>
-  <desc id="desc">44 credits by primary source. Advisories 19, release notes or changelogs 8, pull requests 5, commits 12. The 36 reports cover injection and escaping 14, destinations and trust 7, availability 6, access control and CSRF 5, and paths 4. Eight hardening contributions are counted separately.</desc>
+  <desc id="desc">49 credits by primary source. Advisories 19, commits 12, release notes or changelogs 8, pull requests 5, GitHub issues 5. The 41 reports cover injection and escaping 16, destinations and trust 8, availability 7, access control and CSRF 5, and paths 5. Eight hardening contributions are counted separately.</desc>
   <style>
     text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2328; }
     .head { font-size: 19px; font-weight: 600; }
@@ -19,11 +19,11 @@
       .hardening { fill: #ffa657; }
     }
   </style>
-  <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V268"/>
+  <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V261 M0 268.5H920"/>
   <text class="head" x="2" y="29">Primary credit source</text>
-  <text class="number" x="431" y="29">44</text>
+  <text class="number" x="431" y="29">49</text>
   <text class="head" x="480" y="29">Issue categories</text>
-  <text class="number" x="917" y="29">36</text>
+  <text class="number" x="917" y="29">41</text>
   <g transform="translate(0 75)">
     <text x="2" y="6">Advisories</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
@@ -51,38 +51,44 @@
     <rect class="hardening" x="204.37" y="-7" width="23.58" height="14"/>
     <text class="number" x="431" y="6">5</text>
   </g>
+  <g transform="translate(0 247)">
+    <text x="2" y="6">GitHub issues</text>
+    <rect class="rail" x="169" y="-7" width="224" height="14"/>
+    <rect class="report" x="169" y="-7" width="58.95" height="14"/>
+    <text class="number" x="431" y="6">5</text>
+  </g>
   <g transform="translate(0 75)">
     <text x="480" y="6">Injection &amp; escaping</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
     <rect class="report" x="686" y="-7" width="192" height="14"/>
-    <text class="number" x="917" y="6">14</text>
+    <text class="number" x="917" y="6">16</text>
   </g>
   <g transform="translate(0 118)">
     <text x="480" y="6">Destinations &amp; trust</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
     <rect class="report" x="686" y="-7" width="96" height="14"/>
-    <text class="number" x="917" y="6">7</text>
+    <text class="number" x="917" y="6">8</text>
   </g>
   <g transform="translate(0 161)">
     <text x="480" y="6">Availability</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="82.29" height="14"/>
-    <text class="number" x="917" y="6">6</text>
+    <rect class="report" x="686" y="-7" width="84" height="14"/>
+    <text class="number" x="917" y="6">7</text>
   </g>
   <g transform="translate(0 204)">
     <text x="480" y="6">Access control &amp; CSRF</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="68.57" height="14"/>
+    <rect class="report" x="686" y="-7" width="60" height="14"/>
     <text class="number" x="917" y="6">5</text>
   </g>
   <g transform="translate(0 247)">
     <text x="480" y="6">Path handling</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="54.86" height="14"/>
-    <text class="number" x="917" y="6">4</text>
+    <rect class="report" x="686" y="-7" width="60" height="14"/>
+    <text class="number" x="917" y="6">5</text>
   </g>
-  <rect class="report" x="3" y="241" width="12" height="12"/>
-  <text class="key" x="24" y="253">Reports 36</text>
-  <rect class="hardening" x="169" y="241" width="12" height="12"/>
-  <text class="key" x="190" y="253">Hardening 8</text>
+  <rect class="report" x="3" y="280" width="12" height="12"/>
+  <text class="key" x="24" y="292">Reports 41</text>
+  <rect class="hardening" x="169" y="280" width="12" height="12"/>
+  <text class="key" x="190" y="292">Hardening 8</text>
 </svg>

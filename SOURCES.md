@@ -31,6 +31,17 @@
 
 [HTMLProofer · GHSA-3fxh-2qc6-vg99][htmlProofer]（2026-12-29）的 **Credit** 段以 Yanxiang Ma 致谢 PDF 问题及帮助定位本地文件读取问题的路径线索。[公告 API](https://api.github.com/repos/gjtorikian/html-proofer/security-advisories/GHSA-3fxh-2qc6-vg99) 的 `credits` 为空。按一项报告收录，未计入 Reporter 署名。
 
+<a name="diagram"></a>
+
+## Asciidoctor Diagram 公开 Issue
+
+项目成员 @pepijnve 于 2026-12-31 发布下列记录。每条正文末尾均以张延坤（Yankun Zhang，@Zykis1024）署名。五项的分类、适用范围和状态见[证据登记表](EVIDENCE-REGISTER.md#diagram)。
+
+- [#521 · 工具路径配置][diagram521] 和 [#522 · 渲染服务器地址配置][diagram522]
+- [#523 · Sinatra 服务输入大小限制][diagram523]
+- [#524 · SVG 脚本处理][diagram524]
+- [#525 · Java 渲染服务请求头校验][diagram525]
+
 ## 版本说明中的公开致谢
 
 | 项目 | 一手来源 | 核对位置 |
@@ -59,6 +70,20 @@
 | Sequel | [适配器路径][seqPath] | 提交末尾列出 Yankun Zhang。 |
 | Sequel | [H2][seqH2] · [SQL Anywhere][seqSA] · [MySQL 存储过程][seqProc] · [MySQL 预处理语句][seqPrep] | 四份提交均写明报告者及维护者的安全定性，单列加固。 |
 | CarrierWave | [合并提交][cwCommit] · [PR #2838][cwPR] | 两处对应同一加固，提交说明明确区分加固与独立漏洞。 |
+
+<a name="cross-checks"></a>
+
+## 公开致谢的交叉证据
+
+下列九处记录可与已有主证据相互核对，不增加贡献数量。变更日志中标为 Unreleased 的条目仅用于核对改动和署名。
+
+| 项目 | 补充来源 | 对应关系 |
+| --- | --- | --- |
+| X CLI | [主客户端变更日志][xLog] · [旧版客户端变更日志][xLegacy] | 两份日志都致谢终端输出处理，合计一项。旧版另列链接目标问题。 |
+| SimpleCov | [变更日志][covLog] · [统计数据校验][covStatsFix] · [结果路径][covPathFix] · [工作流命令][covCmdFix] | 三份提交各列报告者，变更日志与 [1.3.3 发布说明][simplecov133]合并致谢这三项。 |
+| SmarterCSV | [贡献者名单][csvContrib] | 中英文姓名指向同一 GitHub 账号。贡献内容以[选项校验的变更记录][csvOptions]为准。 |
+| Hashie | [变更日志][hashLog] | #688、#689、#690 对应已登记的一项问题报告和两项加固，保留上游共同署名。 |
+| Bridgetown | [变更日志][bridgeLog] | #1140 同时列出项目成员与报告者，具体分工见 [PR 正文][bridgePR]。 |
 
 ## CVE、公告与个人原文
 
@@ -208,6 +233,20 @@
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
+[diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
+[diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523
+[diagram524]: https://github.com/asciidoctor/asciidoctor-diagram/issues/524
+[diagram525]: https://github.com/asciidoctor/asciidoctor-diagram/issues/525
+[xLog]: https://github.com/sferik/x-cli/blob/e2022e3d7c1d05c6ebd30dc523460f80ff44c411/CHANGELOG.md#L12-L15
+[xLegacy]: https://github.com/sferik/x-cli/blob/e2022e3d7c1d05c6ebd30dc523460f80ff44c411/legacy/CHANGELOG.md#L12-L13
+[covLog]: https://github.com/simplecov-ruby/simplecov/blob/44a42928919edfb2dda8865825ca344d96b1b66c/CHANGELOG.md#L70
+[csvContrib]: https://github.com/tilo/smarter_csv/blob/caab8c26f518d3e14aa249e6b7347396ce2bde4a/CONTRIBUTORS.md#L72
+[hashLog]: https://github.com/hashie/hashie/blob/f2beb5c42510743a5a03ada6e737345294bf4a5a/CHANGELOG.md#L39-L41
+[bridgeLog]: https://github.com/bridgetownrb/bridgetown/blob/e8c08d3ab6f536ffa9d2f1b8fe3369e40467b213/CHANGELOG.md#L14
+[covStatsFix]: https://github.com/simplecov-ruby/simplecov/commit/ba8ebe560eb70bda94cc866a72ab98f3e8a58337
+[covPathFix]: https://github.com/simplecov-ruby/simplecov/commit/f0cdb24fdba0fa69985710b093db7e1e18928925
+[covCmdFix]: https://github.com/simplecov-ruby/simplecov/commit/dd07614ad14b604e04e99b7746b994e50eaf2c7e
 [htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689

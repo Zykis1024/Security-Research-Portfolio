@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="280" viewBox="0 0 920 280" lang="zh-CN" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="314" viewBox="0 0 920 314" lang="zh-CN" role="img" aria-labelledby="title desc">
   <title id="title">公开致谢来源与问题分类</title>
-  <desc id="desc">44 项公开致谢按主要出处分为公告 19、发布说明或变更日志 8、合并请求 5、提交说明 12。36 项报告中，注入与转义 14、请求目标与信任边界 7、可用性 6、访问控制与 CSRF 5、路径处理 4。另有 8 项安全加固。</desc>
+  <desc id="desc">49 项公开致谢按主要出处分为公告 19、提交说明 12、发布说明或变更日志 8、合并请求 5、GitHub Issue 5。41 项报告中，注入与转义 16、请求目标与信任边界 8、可用性 7、访问控制与 CSRF 5、路径处理 5。另有 8 项安全加固。</desc>
   <style>
     text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2328; }
     .head { font-size: 19px; font-weight: 600; }
@@ -19,11 +19,11 @@
       .hardening { fill: #ffa657; }
     }
   </style>
-  <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V268"/>
+  <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V261 M0 268.5H920"/>
   <text class="head" x="2" y="29">公开致谢来源</text>
-  <text class="number" x="431" y="29">44</text>
+  <text class="number" x="431" y="29">49</text>
   <text class="head" x="480" y="29">报告涉及的问题类型</text>
-  <text class="number" x="917" y="29">36</text>
+  <text class="number" x="917" y="29">41</text>
   <g transform="translate(0 75)">
     <text x="2" y="6">项目安全公告</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
@@ -51,38 +51,44 @@
     <rect class="hardening" x="204.37" y="-7" width="23.58" height="14"/>
     <text class="number" x="431" y="6">5</text>
   </g>
+  <g transform="translate(0 247)">
+    <text x="2" y="6">GitHub Issue</text>
+    <rect class="rail" x="169" y="-7" width="224" height="14"/>
+    <rect class="report" x="169" y="-7" width="58.95" height="14"/>
+    <text class="number" x="431" y="6">5</text>
+  </g>
   <g transform="translate(0 75)">
     <text x="480" y="6">注入与输出转义</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
     <rect class="report" x="686" y="-7" width="192" height="14"/>
-    <text class="number" x="917" y="6">14</text>
+    <text class="number" x="917" y="6">16</text>
   </g>
   <g transform="translate(0 118)">
     <text x="480" y="6">请求目标与信任边界</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
     <rect class="report" x="686" y="-7" width="96" height="14"/>
-    <text class="number" x="917" y="6">7</text>
+    <text class="number" x="917" y="6">8</text>
   </g>
   <g transform="translate(0 161)">
     <text x="480" y="6">可用性</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="82.29" height="14"/>
-    <text class="number" x="917" y="6">6</text>
+    <rect class="report" x="686" y="-7" width="84" height="14"/>
+    <text class="number" x="917" y="6">7</text>
   </g>
   <g transform="translate(0 204)">
     <text x="480" y="6">访问控制与 CSRF</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="68.57" height="14"/>
+    <rect class="report" x="686" y="-7" width="60" height="14"/>
     <text class="number" x="917" y="6">5</text>
   </g>
   <g transform="translate(0 247)">
     <text x="480" y="6">路径处理</text>
     <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="54.86" height="14"/>
-    <text class="number" x="917" y="6">4</text>
+    <rect class="report" x="686" y="-7" width="60" height="14"/>
+    <text class="number" x="917" y="6">5</text>
   </g>
-  <rect class="report" x="3" y="241" width="12" height="12"/>
-  <text class="key" x="24" y="253">问题报告 36</text>
-  <rect class="hardening" x="169" y="241" width="12" height="12"/>
-  <text class="key" x="190" y="253">安全加固 8</text>
+  <rect class="report" x="3" y="280" width="12" height="12"/>
+  <text class="key" x="24" y="292">问题报告 41</text>
+  <rect class="hardening" x="169" y="280" width="12" height="12"/>
+  <text class="key" x="190" y="292">安全加固 8</text>
 </svg>
