@@ -6,9 +6,11 @@
 
 Upstream projects publicly credited **49 contributions**, each counted once. Twelve GitHub advisories list me as Reporter for 18 issues. [HTMLProofer][htmlProofer] acknowledges one more report in the advisory text. CVE records also cite [three of my public Gists][gists].
 
-![49 credits by primary source. Advisories 19, commits 12, release notes or changelogs 8, pull requests 5, GitHub issues 5. The 41 reports cover injection and escaping 16, destinations and trust 8, availability 7, access control and CSRF 5, and paths 5. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
+![49 credits cover 41 reports and 8 hardening contributions. Sources include 19 advisory credits, 12 commit credits, 8 release or changelog credits, 5 pull request credits and 5 issue credits. The 16 injection-related reports cover XSS (2), command injection (3), code injection (1) and other injection including output escaping (10). The other 25 cover SSRF, redirects and trust boundaries (8), denial of service and availability (7), access control and CSRF (5), and path traversal and file security (5).](assets/contributions.en.svg)
 
-[Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
+**16 injection-related reports** cover XSS (2), command injection (3), code injection (1) and other injection (10). Two command injection reports concern OS commands and one concerns GitHub Actions workflow commands. Other injection includes reports where upstream documented only improper output escaping.
+
+[Reports by category](EVIDENCE-REGISTER.md#issue-types) · [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
 ## GitHub advisories with my Reporter credit
 

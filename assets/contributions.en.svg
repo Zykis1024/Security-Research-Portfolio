@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="314" viewBox="0 0 920 314" lang="en" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400" lang="en" role="img" aria-labelledby="title desc">
   <title id="title">Public acknowledgements and issue categories</title>
-  <desc id="desc">49 credits by primary source. Advisories 19, commits 12, release notes or changelogs 8, pull requests 5, GitHub issues 5. The 41 reports cover injection and escaping 16, destinations and trust 8, availability 7, access control and CSRF 5, and paths 5. Eight hardening contributions are counted separately.</desc>
+  <desc id="desc">49 credits cover 41 reports and 8 hardening contributions. Sources include 19 advisory credits, 12 commit credits, 8 release or changelog credits, 5 pull request credits and 5 issue credits. The 16 injection-related reports cover XSS (2), command injection (3), code injection (1) and other injection including output escaping (10). The other 25 cover SSRF, redirects and trust boundaries (8), denial of service and availability (7), access control and CSRF (5), and path traversal and file security (5).</desc>
   <style>
     text { font: 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1f2328; }
     .head { font-size: 19px; font-weight: 600; }
@@ -19,76 +19,96 @@
       .hardening { fill: #ffa657; }
     }
   </style>
-  <path class="rule" d="M0 46.5H434 M478 46.5H920 M456.5 8V261 M0 268.5H920"/>
+  <path class="rule" d="M0 46.5H434 M478 46.5H1000 M456.5 8V391 M0 342.5H434 M478 218.5H1000"/>
   <text class="head" x="2" y="29">Primary credit source</text>
   <text class="number" x="431" y="29">49</text>
   <text class="head" x="480" y="29">Issue categories</text>
-  <text class="number" x="917" y="29">41</text>
-  <g transform="translate(0 75)">
+  <text class="number" x="997" y="29">41</text>
+  <g transform="translate(0 82)">
     <text x="2" y="6">Advisories</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
     <rect class="report" x="169" y="-7" width="224" height="14"/>
     <text class="number" x="431" y="6">19</text>
   </g>
-  <g transform="translate(0 118)">
+  <g transform="translate(0 139)">
     <text x="2" y="6">Commit messages</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
     <rect class="report" x="169" y="-7" width="82.53" height="14"/>
     <rect class="hardening" x="251.53" y="-7" width="58.95" height="14"/>
     <text class="number" x="431" y="6">12</text>
   </g>
-  <g transform="translate(0 161)">
+  <g transform="translate(0 196)">
     <text x="2" y="6">Release notes / log</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
     <rect class="report" x="169" y="-7" width="82.53" height="14"/>
     <rect class="hardening" x="251.53" y="-7" width="11.79" height="14"/>
     <text class="number" x="431" y="6">8</text>
   </g>
-  <g transform="translate(0 204)">
+  <g transform="translate(0 253)">
     <text x="2" y="6">Pull requests</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
     <rect class="report" x="169" y="-7" width="35.37" height="14"/>
     <rect class="hardening" x="204.37" y="-7" width="23.58" height="14"/>
     <text class="number" x="431" y="6">5</text>
   </g>
-  <g transform="translate(0 247)">
+  <g transform="translate(0 310)">
     <text x="2" y="6">GitHub issues</text>
     <rect class="rail" x="169" y="-7" width="224" height="14"/>
     <rect class="report" x="169" y="-7" width="58.95" height="14"/>
     <text class="number" x="431" y="6">5</text>
   </g>
-  <g transform="translate(0 75)">
-    <text x="480" y="6">Injection &amp; escaping</text>
-    <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="192" height="14"/>
-    <text class="number" x="917" y="6">16</text>
+  <text class="key" font-weight="600" x="480" y="78">Injection-related reports · 16</text>
+  <g transform="translate(0 105)">
+    <text x="480" y="6">Cross-site scripting (XSS)</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="38" height="12"/>
+    <text class="number" x="997" y="6">2</text>
   </g>
-  <g transform="translate(0 118)">
-    <text x="480" y="6">Destinations &amp; trust</text>
-    <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="96" height="14"/>
-    <text class="number" x="917" y="6">8</text>
+  <g transform="translate(0 136)">
+    <text x="480" y="6">Command injection</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="57" height="12"/>
+    <text class="number" x="997" y="6">3</text>
   </g>
-  <g transform="translate(0 161)">
-    <text x="480" y="6">Availability</text>
-    <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="84" height="14"/>
-    <text class="number" x="917" y="6">7</text>
+  <g transform="translate(0 167)">
+    <text x="480" y="6">Code injection</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="19" height="12"/>
+    <text class="number" x="997" y="6">1</text>
   </g>
-  <g transform="translate(0 204)">
+  <g transform="translate(0 198)">
+    <text x="480" y="6">Other injection</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="190" height="12"/>
+    <text class="number" x="997" y="6">10</text>
+  </g>
+  <text class="key" font-weight="600" x="480" y="250">Other reports · 25</text>
+  <g transform="translate(0 277)">
+    <text x="480" y="6">SSRF, redirects &amp; trust boundaries</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="152" height="12"/>
+    <text class="number" x="997" y="6">8</text>
+  </g>
+  <g transform="translate(0 308)">
+    <text x="480" y="6">Denial of service &amp; availability</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="133" height="12"/>
+    <text class="number" x="997" y="6">7</text>
+  </g>
+  <g transform="translate(0 339)">
     <text x="480" y="6">Access control &amp; CSRF</text>
-    <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="60" height="14"/>
-    <text class="number" x="917" y="6">5</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="95" height="12"/>
+    <text class="number" x="997" y="6">5</text>
   </g>
-  <g transform="translate(0 247)">
-    <text x="480" y="6">Path handling</text>
-    <rect class="rail" x="686" y="-7" width="192" height="14"/>
-    <rect class="report" x="686" y="-7" width="60" height="14"/>
-    <text class="number" x="917" y="6">5</text>
+  <g transform="translate(0 370)">
+    <text x="480" y="6">Path traversal &amp; file security</text>
+    <rect class="rail" x="770" y="-6" width="190" height="12"/>
+    <rect class="report" x="770" y="-6" width="95" height="12"/>
+    <text class="number" x="997" y="6">5</text>
   </g>
-  <rect class="report" x="3" y="280" width="12" height="12"/>
-  <text class="key" x="24" y="292">Reports 41</text>
-  <rect class="hardening" x="169" y="280" width="12" height="12"/>
-  <text class="key" x="190" y="292">Hardening 8</text>
+  <rect class="report" x="3" y="365" width="12" height="12"/>
+  <text class="key" x="24" y="377">Reports 41</text>
+  <rect class="hardening" x="169" y="365" width="12" height="12"/>
+  <text class="key" x="190" y="377">Hardening 8</text>
 </svg>

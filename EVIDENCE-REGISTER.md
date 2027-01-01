@@ -109,25 +109,39 @@ Hashie 的 #689、#690 和 SmarterCSV 的选项校验按公开改动内容保守
 
 | 上游记录 | 维护者说明的范围及拟议改动 | 作品集分类 |
 | --- | --- | --- |
-| [#521][diagram521] | SERVER 及更严格模式下，拟仅接受 API 或命令行指定的工具路径。 | 路径处理 |
-| [#522][diagram522] | 同一模式限制下，拟由 API 或命令行指定渲染服务器地址。 | 请求目标与信任边界 |
-| [#523][diagram523] | 拟限制 Sinatra 示例服务接收及解压后的图表源数据大小。仅涉及主动挂载该服务的应用。 | 可用性 |
-| [#524][diagram524] | 拟按安全模式过滤 SVG 脚本等活动内容。SAFE 和 SERVER 模式对交互式嵌入保留例外。 | 注入与输出转义 |
-| [#525][diagram525] | 拟拒绝发往 Java 渲染服务的请求头值中的换行符。上游将范围限定在 API 传入的值。 | 注入与输出转义 |
+| [#521][diagram521] | SERVER 及更严格模式下，拟仅接受 API 或命令行指定的工具路径。 | 路径遍历与文件安全 |
+| [#522][diagram522] | 同一模式限制下，拟由 API 或命令行指定渲染服务器地址。 | SSRF、重定向与信任边界 |
+| [#523][diagram523] | 拟限制 Sinatra 示例服务接收及解压后的图表源数据大小。仅涉及主动挂载该服务的应用。 | 拒绝服务（DoS）与可用性 |
+| [#524][diagram524] | 拟按安全模式过滤 SVG 脚本等活动内容。SAFE 和 SERVER 模式对交互式嵌入保留例外。 | 跨站脚本（XSS） |
+| [#525][diagram525] | 拟拒绝发往 Java 渲染服务的请求头值中的换行符。上游将范围限定在 API 传入的值。 | 其他注入 |
 
 截至 2027-01-01，五项均为 Open。按公开问题报告计入，未据此认定修复、正式发版、独立漏洞、CVE 编号或 GitHub 安全公告角色。后续同一问题若出现其他出处，合并证据并保留原始署名。其他项目的[交叉证据](SOURCES.md#cross-checks)也沿用此规则。
 
+<a name="issue-types"></a>
+
 ### 图表中的问题分类
 
-每项报告按主要问题归入一类，分类用于本作品集，不代表上游 CWE 或 CVSS 评级。HTTP.rb 按两份公告 Summary 中的分项序号核对。安全加固只在左侧来源图中展示。
+按上游公开描述，将 41 项问题报告各归入一个主要类别。分类用于作品集导航，保留上游的原始措辞、CWE 和评级。HTTP.rb 按两份公告 Summary 中的分项序号计数。8 项安全加固仅计入左侧来源图。
+
+#### 注入相关报告 · 16 项
 
 | 问题类型 | 数量 | 对应报告 |
 | --- | ---: | --- |
-| 注入与输出转义 | 16 | Asciidoctor Diagram [#524][diagram524] 和 [#525][diagram525]，Roo 的 YAML 注入， HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
-| 请求目标与信任边界 | 8 | Asciidoctor Diagram [#522][diagram522]，HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
-| 可用性 | 7 | Asciidoctor Diagram [#523][diagram523]，HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData，[HTMLProofer 的 PDF 检查中断][htmlProofer] |
-| 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
-| 路径处理 | 5 | Asciidoctor Diagram [#521][diagram521]，Roo 的 ZIP 路径， SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
+| 跨站脚本（XSS） | 2 | [SimpleCov 的存储型 XSS][covXss]、[Asciidoctor Diagram 的 SVG 脚本处理][diagram524] |
+| 命令注入 | 3 | 两项系统命令问题涉及 [AnyStyle 的 PDF 文本提取][anyStyle170]和 [md2key 的代码块语言标记][md2keyLog]。另有一项涉及 [SimpleCov 的 GitHub Actions 工作流命令][covCmd]。 |
+| 代码注入 | 1 | [parallel_tests 的 Ruby 代码注入][parallelTests] |
+| 其他注入 | 10 | [Roo 的 YAML 输出][rooYaml]、HTTP.rb 的两项 CRLF 问题（[高危公告第 3 项][httpHigh]、[低危公告第 4 项][httpLow]）、[Asciidoctor Diagram 请求头换行][diagram525]、[X CLI 终端控制字符][xOut]、[Fastlane 文档 HTML 注入][fastPR]、[Gollum 的 Overview 与 RSS 转义两项][gollum611]、Vernier 的 [HTML 文件名转义][vernHtml]和[下载文件名处理][vernName] |
+
+**分类依据**见各条上游记录。Asciidoctor Diagram #524 明确描述了脚本可在文档站点的上下文中运行，作品集将其归入 XSS。仅说明 HTML 注入、输出转义或格式异常的条目归入“其他注入”，不据此推定脚本执行。SimpleCov 的工作流命令与系统命令分开说明，避免推定相同影响。
+
+#### 其他问题报告 · 25 项
+
+| 问题类型 | 数量 | 对应报告 |
+| --- | ---: | --- |
+| SSRF、重定向与信任边界 | 8 | [Asciidoctor Diagram 的渲染地址][diagram522]、HTTP.rb [高危公告第 1、2、4 项][httpHigh]、[X CLI 链接目标][xLink]、Lobsters 的[重定向][lobRedirect]和[证书校验][lobTls]、[md2key YAML 配置加载][md2keyLog] |
+| 拒绝服务（DoS）与可用性 | 7 | [Asciidoctor Diagram 输入大小限制][diagram523]、HTTP.rb [低危公告第 1、2、3 项][httpLow]、[Hashie 栈溢出][hashPR]、[BinData 解析卡住][binLog]、[HTMLProofer 的 PDF 检查中断][htmlProofer] |
+| 访问控制与 CSRF | 5 | Thredded 的[私帖权限][threddedPosts]、[主题管理权限][threddedFlags]和[私密话题创建权限][thredded1036]，Upright 的[代理 CSRF][report90] 和[登录 CSRF][report93] |
+| 路径遍历与文件安全 | 5 | [Asciidoctor Diagram 工具路径][diagram521]、[Roo 的 ZIP 路径][rooZip]、[SimpleCov 结果路径][covPath]、[Sequel 适配器路径][seqPath]、[Bridgetown 绝对路径][bridgePR] |
 
 ## CVE 核验总表
 

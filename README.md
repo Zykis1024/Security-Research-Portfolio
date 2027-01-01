@@ -6,9 +6,11 @@
 
 上游公开致谢共 **49 项贡献**，每项只计一次。12 份 GitHub 安全公告将我列为 Reporter，覆盖 18 项报告。[HTMLProofer 公告正文][htmlProofer]另致谢了 1 项报告。CVE 官方记录还引用了我的 [3 篇公开 Gist][gists]。
 
-![49 项公开致谢按主要出处分为公告 19、提交说明 12、发布说明或变更日志 8、合并请求 5、GitHub Issue 5。41 项报告中，注入与转义 16、请求目标与信任边界 8、可用性 7、访问控制与 CSRF 5、路径处理 5。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
+![49 项公开致谢包括 41 项问题报告和 8 项安全加固。按出处分为公告 19、提交说明 12、发布说明或变更日志 8、合并请求 5、GitHub Issue 5。16 项注入相关报告包括 XSS 2、命令注入 3、代码注入 1、其他注入 10（含输出转义）。其余 25 项包括 SSRF、重定向与信任边界 8、拒绝服务与可用性 7、访问控制与 CSRF 5、路径遍历与文件安全 5。](assets/contributions.zh-CN.svg)
 
-[查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
+**16 项注入相关报告**包括跨站脚本（XSS）2 项、命令注入 3 项、代码注入 1 项、其他注入 10 项。命令注入中有 2 项涉及系统命令，1 项涉及 GitHub Actions 工作流命令。其他注入也涵盖上游仅确认输出转义不当的报告。
+
+[按类型查看报告](EVIDENCE-REGISTER.md#issue-types) · [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
 ## GitHub 安全公告署名 · Reporter
 
