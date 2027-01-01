@@ -6,8 +6,8 @@
 
 | 核验项目 | 数量 |
 |---|---:|
-| 上游公开致谢的贡献（去重） | **43** |
-| 其中，漏洞与安全问题报告 | **35** |
+| 上游公开致谢的贡献（去重） | **44** |
+| 其中，漏洞与安全问题报告 | **36** |
 | 其中，安全加固 | **8** |
 | 已接受的 Reporter 署名（按项目 GHSA） | **12** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
@@ -42,21 +42,25 @@
 
 ## 公开致谢如何计数
 
-截至 2027-01-01，**35 项报告 + 8 项加固 = 43 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 43 项相加。
+截至 2027-01-01，**36 项报告 + 8 项加固 = 44 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 44 项相加。
 
 | 主证据 | 报告 | 加固 | 合计 |
 | --- | ---: | ---: | ---: |
-| GitHub 项目安全公告 | 18 | 0 | 18 |
+| GitHub 项目安全公告 | 19 | 0 | 19 |
 | 发布说明或变更日志 | 7 | 1 | 8 |
 | 合并请求（PR） | 3 | 2 | 5 |
 | 提交说明 | 7 | 5 | 12 |
-| **合计** | **35** | **8** | **43** |
+| **合计** | **36** | **8** | **44** |
 
-每项选取一份列有报告者的原始记录作为主证据。同一记录明确列出多个问题时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
+每项选取一份列有报告者的原始记录作为主证据。同一记录明确将多个独立问题归于本人时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
 
 ### 已收录的公告与版本致谢
 
-两份 HTTP.rb 公告的 Summary 各列四项，其余十份公告各列一项，共 18 项。下表仅增加未与上述公告重复的 6 项。
+12 份已接受 Reporter 署名的公告中，两份 HTTP.rb 公告各列四项，其余十份各列一项，共 18 项报告。
+
+[HTMLProofer 公告 GHSA-3fxh-2qc6-vg99][htmlProofer] 在 Credit 段以 Yanxiang Ma 致谢。按 PDF 检查中断计入可用性报告 1 项。路径线索帮助维护者发现了本地文件读取问题，未另计为本人独立发现。公告未列出正式 Reporter 角色。
+
+以上 13 份公告共覆盖 19 项报告。下表中的版本说明另计 6 项。
 
 | 公开出处 | 署名与范围 | 已计入公告的问题数 | 另计问题数 |
 | --- | --- | ---: | ---: |
@@ -66,7 +70,7 @@
 | [Gollum 6.1.1][gollum611] | 张延坤（Yankun Zhang，@Zykis1024），Security 下的 Overview 与 RSS 两项转义修复 | 0 | 2 |
 | [md2key 0.10.3][md2keyLog] | 张延坤（Yankun Zhang，@Zykis1024）。命令注入和 YAML 配置加载各有一行报告者署名 | 0 | 2 |
 
-本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的报告不计入 Reporter 统计或公告风险分布。
+本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。仅已接受的公开 Reporter 署名计入 Reporter 统计和公告风险分布。
 
 ### PR、提交与变更日志中的另 19 项致谢
 
@@ -104,8 +108,8 @@ Hashie 的 #689、#690 和 SmarterCSV 的选项校验按公开改动内容保守
 | --- | ---: | --- |
 | 注入与输出转义 | 14 | Roo 的 YAML 注入， HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
 | 请求目标与信任边界 | 7 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
+| 可用性 | 6 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData，[HTMLProofer 的 PDF 检查中断][htmlProofer] |
 | 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
-| 可用性 | 5 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData |
 | 路径处理 | 4 | Roo 的 ZIP 路径， SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
 
 ## CVE 核验总表
@@ -269,6 +273,7 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689
 [hashKeys]: https://github.com/hashie/hashie/pull/690

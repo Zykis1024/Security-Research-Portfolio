@@ -2,11 +2,11 @@
 
 **张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**35 项获致谢的问题报告** · **8 项安全加固** · **12 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
+**36 项获致谢的问题报告** · **8 项安全加固** · **12 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-上游公开致谢覆盖 **43 项贡献**。下图按问题归类，每项只计一次。12 份 GitHub 安全公告覆盖其中 18 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
+上游公开致谢共 **44 项贡献**，每项只计一次。12 份 GitHub 安全公告将我列为 Reporter，覆盖 18 项报告。[HTMLProofer 公告正文][htmlProofer]另致谢了 1 项报告。CVE 官方记录还引用了我的 [3 篇公开 Gist][gists]。
 
-![43 项公开致谢按主要出处分为公告 18、发布说明或变更日志 8、合并请求 5、提交说明 12。35 项报告中，注入与转义 14、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 4。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
+![44 项公开致谢按主要出处分为公告 19、发布说明或变更日志 8、合并请求 5、提交说明 12。36 项报告中，注入与转义 14、请求目标与信任边界 7、可用性 6、访问控制与 CSRF 5、路径处理 4。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
 
 [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
@@ -33,10 +33,11 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 
 <a name="reports"></a>
 
-## 其他公开致谢的 17 项报告
+## 其他公开致谢的 18 项报告
 
 | 项目 | 上游记录与问题 | 署名 | 项数 |
 | --- | --- | --- | ---: |
+| HTMLProofer | [公告正文][htmlProofer]致谢我报告的 PDF 检查中断问题。我提供的路径线索还帮助维护者发现了本地文件读取问题。 | Yanxiang Ma | 1 |
 | Fastlane | [PR #30909][fastPR] 记录文档页面 HTML 注入，[2.243.1][fastRel] 收录修复 | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] 处理自引用数据转换时的栈溢出 | @Zykis1024 | 1 |
 | Bridgetown | [PR #1140][bridgePR] 修正了 `RepoOrigin` 对绝对路径的处理，随 [2.2.3][bridgeRel] 发布 | Yanxiang Ma（@Zykis1024） | 1 |
@@ -140,7 +141,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
 | 12-26 | [Thredded 2.1.1][thredded211] 对 3 个问题一并致谢，其中[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]有独立公告。[AnyStyle 1.7.0 更新日志][anyStyle170]记录了 PDF 转换问题的报告者。 |
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
-| 12-29 | [Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
+| 12-29 | HTMLProofer 在[安全公告][htmlProofer]中致谢 Yanxiang Ma。[Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
 | 12-30 | md2key 在 [0.10.3 变更日志][md2keyLog]中为两项报告分别补充署名。 |
 | 12-31 | Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
 
@@ -205,6 +206,7 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689
 [hashKeys]: https://github.com/hashie/hashie/pull/690

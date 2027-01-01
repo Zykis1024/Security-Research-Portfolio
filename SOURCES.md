@@ -27,6 +27,10 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-q3r2-rf24-9rj7) |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | CWE-352 | [API](https://api.github.com/repos/basecamp/upright/security-advisories/GHSA-28vc-xxc6-jprh) |
 
+## 安全公告正文中的公开致谢
+
+[HTMLProofer · GHSA-3fxh-2qc6-vg99][htmlProofer]（2026-12-29）的 **Credit** 段以 Yanxiang Ma 致谢 PDF 问题及帮助定位本地文件读取问题的路径线索。[公告 API](https://api.github.com/repos/gjtorikian/html-proofer/security-advisories/GHSA-3fxh-2qc6-vg99) 的 `credits` 为空。按一项报告收录，未计入 Reporter 署名。
+
 ## 版本说明中的公开致谢
 
 | 项目 | 一手来源 | 核对位置 |
@@ -204,6 +208,7 @@
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689
 [hashKeys]: https://github.com/hashie/hashie/pull/690

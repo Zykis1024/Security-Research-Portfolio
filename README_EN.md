@@ -2,11 +2,11 @@
 
 **Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**35 credited issue reports** · **8 hardening contributions** · **12 accepted Reporter credits** · **6 CVE cases**
+**36 credited issue reports** · **8 hardening contributions** · **12 accepted Reporter credits** · **6 CVE cases**
 
-Upstream projects publicly credited **43 contributions**. Each counts once in the chart. Twelve GitHub advisories cover 18 of the reports. CVE records also cite [three of my public Gists][gists].
+Upstream projects publicly credited **44 contributions**, each counted once. Twelve GitHub advisories list me as Reporter for 18 issues. [HTMLProofer][htmlProofer] acknowledges one more report in the advisory text. CVE records also cite [three of my public Gists][gists].
 
-![43 credits by primary source. Advisories 18, release notes or changelogs 8, pull requests 5, commits 12. The 35 reports cover injection and escaping 14, destinations and trust 7, access control and CSRF 5, availability 5, and paths 4. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
+![44 credits by primary source. Advisories 19, release notes or changelogs 8, pull requests 5, commits 12. The 36 reports cover injection and escaping 14, destinations and trust 7, availability 6, access control and CSRF 5, and paths 4. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
 
 [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
@@ -33,10 +33,11 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 
 <a name="reports"></a>
 
-## 17 other publicly credited reports
+## 18 other publicly credited reports
 
 | Project | Upstream record and issue | Credited as | Count |
 | --- | --- | --- | ---: |
+| HTMLProofer | The [advisory][htmlProofer] credits my report of a PDF processing failure. A path issue I reported also helped the maintainers uncover a local file read. | Yanxiang Ma | 1 |
 | Fastlane | [PR #30909][fastPR] credits the report of HTML injection in documentation. [2.243.1][fastRel] includes the fix. | @Zykis1024 | 1 |
 | Hashie | [PR #688][hashPR] addresses a stack overflow when converting self-referential data. | @Zykis1024 | 1 |
 | Bridgetown | [PR #1140][bridgePR] corrected absolute path handling in `RepoOrigin`. The fix shipped in [2.2.3][bridgeRel]. | Yanxiang Ma (@Zykis1024) | 1 |
@@ -140,7 +141,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
 | Dec 26 | [Thredded 2.1.1][thredded211] credited all three reports, including [private post access][threddedPosts] and [topic moderation][threddedFlags]. The [AnyStyle 1.7.0 changelog][anyStyle170] credited the PDF conversion report. |
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
-| Dec 29 | [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
+| Dec 29 | HTMLProofer thanked Yanxiang Ma in its [security advisory][htmlProofer]. [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
 | Dec 30 | md2key added individual credits for both reports to the [0.10.3 changelog][md2keyLog]. |
 | Dec 31 | Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
 
@@ -207,6 +208,7 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[htmlProofer]: https://github.com/gjtorikian/html-proofer/security/advisories/GHSA-3fxh-2qc6-vg99
 [rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
 [hashLocate]: https://github.com/hashie/hashie/pull/689
 [hashKeys]: https://github.com/hashie/hashie/pull/690
