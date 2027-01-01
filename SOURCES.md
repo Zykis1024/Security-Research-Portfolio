@@ -15,6 +15,8 @@
 | 项目 | 项目公告 | 主要问题 | 公告列出的 CWE | 原始数据 |
 | --- | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | CWE-93, CWE-522, CWE-524, CWE-918 | [API](https://api.github.com/repos/httprb/http/security-advisories/GHSA-8wcq-jcmr-x237) |
+| Roo | [GHSA-xjmc-gr5x-4gr7][rooZip] | ZIP 电子表格路径遍历 | CWE-22, CWE-674 | [API](https://api.github.com/repos/roo-rb/roo/security-advisories/GHSA-xjmc-gr5x-4gr7) |
+| Roo | [GHSA-fqgg-3rpf-g2rj][rooYaml] | YAML 注入 | CWE-74, CWE-116 | [API](https://api.github.com/repos/roo-rb/roo/security-advisories/GHSA-fqgg-3rpf-g2rj) |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | CWE-79 | [API](https://api.github.com/repos/simplecov-ruby/simplecov/security-advisories/GHSA-22cm-mw22-5p4v) |
 | Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | 作者账号删除后，未登录者可读写或删除私帖 | CWE-639 | [API](https://api.github.com/repos/thredded/thredded/security-advisories/GHSA-965v-qm8r-37w3) |
 | Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | 普通用户可越权锁定或置顶主题 | CWE-915 | [API](https://api.github.com/repos/thredded/thredded/security-advisories/GHSA-pcm6-95r6-wg8g) |
@@ -43,6 +45,8 @@
 | --- | --- | --- |
 | Fastlane | [PR #30909][fastPR] · [2.243.1][fastRel] | PR 的 Problem 段列出 @Zykis1024。发布说明以 PR 编号对应，修复作者另列。 |
 | Hashie | [PR #688][hashPR] | 说明正文的报告者账号。 |
+| Hashie | [PR #689][hashLocate] · [PR #690][hashKeys] | 两份 PR 分别致谢递归查找与键名检查问题的报告者。 |
+| SmarterCSV | [1.19.1 变更日志][csvOptions] | Improvements 下的选项校验条目列明姓名和账号。 |
 | Bridgetown | [PR #1140][bridgePR] · [2.2.3 发布说明][bridgeRel] | PR 正文致谢 Yanxiang Ma（@Zykis1024）的披露，发布说明将账号与同一 PR 关联。 |
 | BinData | [ChangeLog.rdoc 第 5 行][binLog] | 以固定提交为准，列明 Yankun Zhang。该条目不证明版本已发布。 |
 | X CLI | [链接目标][xLink] · [终端输出][xOut] | 两份提交末尾均含双语姓名及 GitHub 主页，第二份覆盖两个客户端。 |
@@ -199,6 +203,11 @@
 [threddedLog]: https://github.com/thredded/thredded/blob/v2.1.1/CHANGELOG.md
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
+[hashLocate]: https://github.com/hashie/hashie/pull/689
+[hashKeys]: https://github.com/hashie/hashie/pull/690
+[csvOptions]: https://github.com/tilo/smarter_csv/blob/caab8c26f518d3e14aa249e6b7347396ce2bde4a/CHANGELOG.md#L13
 [bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
 [bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5

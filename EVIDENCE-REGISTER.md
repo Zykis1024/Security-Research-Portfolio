@@ -2,14 +2,14 @@
 
 [中文首页](README.md) · [English](README_EN.md) · [公开来源](SOURCES.md) · [核验方法](methodology/evidence-validation.md)
 
-**张延坤（Yankun Zhang，@Zykis1024）** · 署名复核 2026-12-31 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
+**张延坤（Yankun Zhang，@Zykis1024）** · 署名复核 2027-01-01 · CVE 资料核验 2026-12-12 · 公告日期使用 UTC
 
 | 核验项目 | 数量 |
 |---|---:|
-| 上游公开致谢的贡献（去重） | **38** |
-| 其中，漏洞与安全问题报告 | **33** |
-| 其中，安全加固 | **5** |
-| 已接受的 Reporter 署名（按项目 GHSA） | **10** |
+| 上游公开致谢的贡献（去重） | **43** |
+| 其中，漏洞与安全问题报告 | **35** |
+| 其中，安全加固 | **8** |
+| 已接受的 Reporter 署名（按项目 GHSA） | **12** |
 | 收录的公开 CVE（按 CVE 编号） | **6** |
 | 有个人公开证据的 CVE（A 或 B） | **4** |
 | [个人公开 Gist][gists] | **3** |
@@ -17,11 +17,13 @@
 
 ## 已接受的项目公告署名
 
-以下十份公开公告均将 @Zykis1024 列为 Reporter，署名状态均为 **Accepted**。逐条核对 GitHub 仓库安全公告 API 的 `state=published`、`withdrawn_at=null`，并核对 `credits_detailed` 中该账号的 `type=reporter` 和 `state=accepted`。该状态来自 GitHub，CVE JSON 不记录接受操作。
+以下十二份公开公告均将 @Zykis1024 列为 Reporter，署名状态均为 **Accepted**。逐条核对 GitHub 仓库安全公告 API 的 `state=published`、`withdrawn_at=null`，并核对 `credits_detailed` 中该账号的 `type=reporter` 和 `state=accepted`。该状态来自 GitHub，CVE JSON 不记录接受操作。
 
 | 项目 | 公告及署名 | 风险等级 | 公告修复版本 | 关联 CVE | 发布日期 |
 | --- | --- | --- | --- | --- | --- |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | High | 6.0.7 | 未列出 | 2026-12-22 |
+| Roo | [GHSA-xjmc-gr5x-4gr7][rooZip] | Moderate 6.5 | roo 4.0.1、roo-xls 3.0.0 | 未列出 | 2026-12-31 |
+| Roo | [GHSA-fqgg-3rpf-g2rj][rooYaml] | Moderate 4.8 | roo 4.0.1、roo-xls 3.0.0、roo-google 2.0.0 | 未列出 | 2026-12-31 |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Moderate | 1.3.3 | 未列出 | 2026-12-22 |
 | Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | Moderate 4.8 | 2.1.1 | 未列出 | 2026-12-26 |
 | Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | Moderate 4.3 | 2.1.1 | 未列出 | 2026-12-26 |
@@ -32,7 +34,7 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | Low | 0.4.0 | [67990][cve90] | 2026-10-06 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Low | 0.4.0 | [67993][cve93] | 2026-10-06 |
 
-- **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 3 份、低危 6 份。除 Upright 外，其余八份公告均未列出 CVE 编号。[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]两份公告的 CVSS 3.1 评分分别为 4.8 和 4.3。其他六份未列出分数。
+- **署名统计**　每份项目公告计一次，合并多个问题的 HTTP.rb 公告不拆分。按维护者给出的公告等级统计，高危 1 份、中危 5 份、低危 6 份。除 Upright 外，其余十份公告均未列出 CVE 编号。[私帖访问控制][threddedPosts]和[主题管理权限][threddedFlags]两份公告的 CVSS 3.1 评分分别为 4.8 和 4.3。Roo 的[路径遍历][rooZip]与 [YAML 注入][rooYaml]分别为 6.5 和 4.8。其余六份未列出分数。
 - **CVE 统计**　两项 Upright 同时出现在两张表内。六个 CVE 中，67990 同时有署名和 Gist，按编号去重后四项具备个人公开证据，另两项为本人确认的团队参与。按下文评分口径，高危 4 项、中危 0 项、低危 2 项。
 - **接受时间**　Upright 两张脱敏截图分别显示 CVE 编号和 `Zykis1024 accepted credit on Oct 7`，未标明年份或时区。parallel_tests 的署名于 2026-12-25 接受。Thredded 两份公告的署名均于 2026-12-28 接受，已通过 GitHub 回读确认。HTTP.rb 和 SimpleCov 仅记录接受状态，公告发布日期不作为接受日期。截图未随仓库发布。
 
@@ -40,21 +42,21 @@
 
 ## 公开致谢如何计数
 
-截至 2026-12-31，**33 项报告 + 5 项加固 = 38 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 38 项相加。
+截至 2027-01-01，**35 项报告 + 8 项加固 = 43 项公开致谢**。报告数反映上游致谢的安全相关问题，其中部分问题未获独立漏洞认定。以项目、问题和上游给出的覆盖范围去重。提交、PR、发版和公告可以互相印证，同一问题仅计一次。CVE 编号、Gist 和 Reporter 角色各自统计，不与这 43 项相加。
 
 | 主证据 | 报告 | 加固 | 合计 |
 | --- | ---: | ---: | ---: |
-| GitHub 项目安全公告 | 16 | 0 | 16 |
-| 发布说明或变更日志 | 7 | 0 | 7 |
-| 合并请求（PR） | 3 | 0 | 3 |
+| GitHub 项目安全公告 | 18 | 0 | 18 |
+| 发布说明或变更日志 | 7 | 1 | 8 |
+| 合并请求（PR） | 3 | 2 | 5 |
 | 提交说明 | 7 | 5 | 12 |
-| **合计** | **33** | **5** | **38** |
+| **合计** | **35** | **8** | **43** |
 
 每项选取一份列有报告者的原始记录作为主证据。同一记录明确列出多个问题时分别计数，多个客户端共用同一修复时按上游描述判断覆盖范围。仅有提交或变更日志时，不推断已正式发版。项目公告、个人公开材料和团队研究的 A/B/C 分级仍只用于下文 CVE 案例。
 
 ### 已收录的公告与版本致谢
 
-两份 HTTP.rb 公告的 Summary 各列四项，其余八份公告各列一项，共 16 项。下表仅增加未与上述公告重复的 6 项。
+两份 HTTP.rb 公告的 Summary 各列四项，其余十份公告各列一项，共 18 项。下表仅增加未与上述公告重复的 6 项。
 
 | 公开出处 | 署名与范围 | 已计入公告的问题数 | 另计问题数 |
 | --- | --- | ---: | ---: |
@@ -64,11 +66,11 @@
 | [Gollum 6.1.1][gollum611] | 张延坤（Yankun Zhang，@Zykis1024），Security 下的 Overview 与 RSS 两项转义修复 | 0 | 2 |
 | [md2key 0.10.3][md2keyLog] | 张延坤（Yankun Zhang，@Zykis1024）。命令注入和 YAML 配置加载各有一行报告者署名 | 0 | 2 |
 
-本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的四项不计入 Reporter 统计或公告风险分布。
+本人姓名为 **张延坤（Yankun Zhang）**，昵称为 **燕相马（Yanxiang Ma）**。两种署名对应同一人，均按原始写法展示，同一报告只计一次。SimpleCov 将其与 GitHub 账号并列，Gollum 将同一账号与中英文姓名并列。Thredded 和 AnyStyle 的版本说明仅列该名字。这里保留上游的署名形式，单独记录致谢，不推定补丁作者、独立发现者或 CVE 署名。没有单独项目公告的报告不计入 Reporter 统计或公告风险分布。
 
-### PR、提交与变更日志中的另 16 项致谢
+### PR、提交与变更日志中的另 19 项致谢
 
-以下 16 项分属 9 个项目。公开页面写明账号的，直接按账号匹配。仅列姓名的，同时核对本人确认或原报告归属。**Sequel 的 5 项和 Vernier 的 2 项由本人确认归属**，上游仅列姓名，未直接关联 GitHub 账号。表中署名描述报告贡献，不推定修复作者、CVE Finder 或 GitHub Reporter 身份。
+以下 19 项分属 10 个项目。公开页面写明账号的，直接按账号匹配。仅列姓名的，同时核对本人确认或原报告归属。**Sequel 的 5 项和 Vernier 的 2 项由本人确认归属**，上游仅列姓名，未直接关联 GitHub 账号。表中署名描述报告贡献，不推定修复作者、CVE Finder 或 GitHub Reporter 身份。
 
 | 项目 | 公开致谢及对应问题 | 上游列名 | 分类 | 统计依据 |
 | --- | --- | --- | --- | --- |
@@ -88,6 +90,11 @@
 | Sequel | [MySQL 存储过程名][seqProc] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
 | Sequel | [MySQL 预处理语句名][seqPrep] | Yankun Zhang | 加固 | 维护者明确排除安全问题 |
 | CarrierWave | [元数据文件名边界][cwCommit] | Yankun Zhang | 加固 | 上游明列为加固，[PR #2838][cwPR] 与合并提交计一次 |
+| Hashie | [递归查找中的循环引用][hashLocate] | @Zykis1024 | 加固 | #689 对应 DeepLocate 与 DeepFind，区别于 #688 的 Mash 转换 |
+| Hashie | [键名转换后的一致性检查][hashKeys] | @Zykis1024 | 加固 | #690 对应 SafeAssignment 的键名检查 |
+| SmarterCSV | [无效选项值校验][csvOptions] | 张延坤（Yankun Zhang）/ @Zykis1024 | 加固 | 1.19.1 在 Improvements 中致谢，按一项健壮性改进计 |
+
+Hashie 的 #689、#690 和 SmarterCSV 的选项校验按公开改动内容保守归为加固。这里的分类仅用于作品集统计，不推定上游确认了独立漏洞。
 
 ### 图表中的问题分类
 
@@ -95,11 +102,11 @@
 
 | 问题类型 | 数量 | 对应报告 |
 | --- | ---: | --- |
-| 注入与输出转义 | 13 | HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
+| 注入与输出转义 | 14 | Roo 的 YAML 注入， HTTP.rb [高危第 3 项][httpHigh]、[低危第 4 项][httpLow]，SimpleCov 的 XSS 与工作流命令，parallel_tests，Gollum 两项，AnyStyle，Fastlane，X CLI 终端输出，Vernier 两项，md2key 命令注入 |
 | 请求目标与信任边界 | 7 | HTTP.rb [高危第 1、2、4 项][httpHigh]，X CLI 链接目标，Lobsters 两项，md2key YAML 配置加载 |
 | 访问控制与 CSRF | 5 | Thredded 三项，Upright 两项 |
 | 可用性 | 5 | HTTP.rb [低危第 1、2、3 项][httpLow]，Hashie，BinData |
-| 路径处理 | 3 | SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
+| 路径处理 | 4 | Roo 的 ZIP 路径， SimpleCov 结果路径，Sequel 适配器路径，Bridgetown 绝对路径 |
 
 ## CVE 核验总表
 
@@ -261,6 +268,11 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
+[hashLocate]: https://github.com/hashie/hashie/pull/689
+[hashKeys]: https://github.com/hashie/hashie/pull/690
+[csvOptions]: https://github.com/tilo/smarter_csv/blob/caab8c26f518d3e14aa249e6b7347396ce2bde4a/CHANGELOG.md#L13
 [bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
 [bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5

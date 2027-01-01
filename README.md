@@ -2,11 +2,11 @@
 
 **张延坤（Yankun Zhang）** · 昵称 **燕相马（Yanxiang Ma）** · [@Zykis1024](https://github.com/Zykis1024) · [English](README_EN.md) · [证据登记表](EVIDENCE-REGISTER.md) · [原始来源](SOURCES.md)
 
-**33 项获致谢的问题报告** · **5 项安全加固** · **10 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
+**35 项获致谢的问题报告** · **8 项安全加固** · **12 项 Reporter 署名（已接受）** · **6 个 CVE 案例**
 
-上游公开致谢覆盖 **38 项贡献**。下图按问题归类，每项只计一次。10 份 GitHub 安全公告覆盖其中 16 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
+上游公开致谢覆盖 **43 项贡献**。下图按问题归类，每项只计一次。12 份 GitHub 安全公告覆盖其中 18 项报告。另有 [3 篇个人 Gist][gists] 获 CVE 官方记录引用。
 
-![38 项公开致谢按主要出处分为公告 16、发布说明或变更日志 7、合并请求 3、提交说明 12。33 项报告中，注入与转义 13、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 3。另有 5 项安全加固。](assets/contributions.zh-CN.svg)
+![43 项公开致谢按主要出处分为公告 18、发布说明或变更日志 8、合并请求 5、提交说明 12。35 项报告中，注入与转义 14、请求目标与信任边界 7、访问控制与 CSRF 5、可用性 5、路径处理 4。另有 8 项安全加固。](assets/contributions.zh-CN.svg)
 
 [查看统计依据](EVIDENCE-REGISTER.md#counts) · [其他公开报告](#reports) · [安全加固](#hardening) · [CVE 技术报告](#cases)
 
@@ -15,6 +15,8 @@
 | 项目 | GitHub 安全公告 | 问题类型 | 公告评级 | 问题数 |
 | --- | --- | --- | --- | ---: |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | 凭据泄露、CRLF 注入与缓存混淆 | 高危 | 4 |
+| Roo | [GHSA-xjmc-gr5x-4gr7][rooZip] | 打开 ZIP 打包的电子表格时发生路径遍历 | 中危 6.5 | 1 |
+| Roo | [GHSA-fqgg-3rpf-g2rj][rooYaml] | `to_yaml` 输出中的 YAML 注入 | 中危 4.8 | 1 |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | 覆盖率报告中的存储型 XSS | 中危 | 1 |
 | Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | 作者账号删除后，未登录者可读写或删除私帖 | 中危 4.8 | 1 |
 | Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | 普通用户可越权锁定或置顶主题 | 中危 4.3 | 1 |
@@ -25,9 +27,9 @@
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | 监控代理 CSRF | 低危 | 1 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | 登录 CSRF | 低危 | 1 |
 
-![按风险等级统计。Reporter 署名公告共 10 份，高危 1、中危 3、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
+![按风险等级统计。Reporter 署名公告共 12 份，高危 1、中危 5、低危 6。CVE 案例共 6 项，高危 4、中危 0、低危 2。](assets/cve-overview.zh-CN.svg)
 
-HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用维护者评级。右图按 CVE 编号计数。截至 2026-12-31，仅两份 Upright 公告列有 CVE 编号。
+HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用维护者评级。右图按 CVE 编号计数。截至 2027-01-01，仅两份 Upright 公告列有 CVE 编号。
 
 <a name="reports"></a>
 
@@ -52,14 +54,16 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 
 <a name="hardening"></a>
 
-## 安全加固 · 5 项
+## 安全加固 · 8 项
 
 | 项目 | 维护者记录的改进 | 公开署名 | 项数 |
 | --- | --- | --- | ---: |
 | Sequel | 为四类 SQL 名称或标识添加引号，涉及 [H2 事务标识][seqH2]、[SQL Anywhere 表名][seqSA]、[MySQL 存储过程名][seqProc]和[预处理语句名][seqPrep] | Yankun Zhang | 4 |
 | CarrierWave | [PR #2838][cwPR] 防止元数据中的文件名指向存储目录之外，与[合并提交][cwCommit]计为同一项 | Yankun Zhang | 1 |
+| Hashie | [递归查找中的循环引用处理][hashLocate]与[键名转换后的一致性检查][hashKeys] | @Zykis1024 | 2 |
+| SmarterCSV | [1.19.1 变更日志][csvOptions]致谢无效选项值的校验改进 | 张延坤（Yankun Zhang，@Zykis1024） | 1 |
 
-维护者将这些改动定为加固或明确排除独立安全问题。我的贡献是报告问题，修复归上游。这 5 项单列，不计入漏洞报告、公告或 CVE 数量。
+这 8 项包括上游明确归为加固的改动，以及只说明了健壮性改进的致谢。我报告了相关问题，修复由上游完成。这里单独统计，不计入漏洞报告、公告或 CVE 数量。
 
 <a name="cases"></a>
 
@@ -130,7 +134,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 09-08、09-18 | RubyLLM 发布[候选版 2.0.0.rc1][rc] 和[正式版 2.0.0][stable]，均含 08-17 的三项修复。 |
 | 09-29、10-02 | CVE Program 于 09-29 公开 [67987][cve87] 和 [67993][cve93]，于 10-02 公开 [67989][cve89]。 |
 | 10-06 | Upright 发布[监控代理公告][report90]和[登录回调公告][report93]。 |
-| 12-20 | Fastlane 合并 [#30909][fastPR]，Hashie 合并 [#688][hashPR]，两份 PR 均列出 @Zykis1024。 |
+| 12-20 | Fastlane 合并 [#30909][fastPR]，Hashie 合并 [#688][hashPR]、[#689][hashLocate] 和 [#690][hashKeys]，四份 PR 均列出 @Zykis1024。 |
 | 12-22 | HTTP.rb 发布[高危公告][httpHigh]和[低危公告][httpLow]。SimpleCov 发布[存储型 XSS][covXss]、[工作流命令注入][covCmd]和[路径遍历][covPath]三份公告。 |
 | 12-23 | Bridgetown 在 [PR #1140][bridgePR] 中致谢 Yanxiang Ma（@Zykis1024），并在 [2.2.3 发布说明][bridgeRel] 中列出该账号。 |
 | 12-25 | parallel_tests 发布[测试文件名引发的 Ruby 代码注入公告][parallelTests]，列出受影响版本（≤ 5.9.0）和修复版本（≥ 5.10.0）。 |
@@ -138,6 +142,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
 | 12-29 | [Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
 | 12-30 | md2key 在 [0.10.3 变更日志][md2keyLog]中为两项报告分别补充署名。 |
+| 12-31 | Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -199,6 +204,11 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
+[hashLocate]: https://github.com/hashie/hashie/pull/689
+[hashKeys]: https://github.com/hashie/hashie/pull/690
+[csvOptions]: https://github.com/tilo/smarter_csv/blob/caab8c26f518d3e14aa249e6b7347396ce2bde4a/CHANGELOG.md#L13
 [bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
 [bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5

@@ -2,11 +2,11 @@
 
 **Yankun Zhang (张延坤)** · Also known as **Yanxiang Ma (燕相马)** · [@Zykis1024](https://github.com/Zykis1024) · [简体中文](README.md) · [Evidence register](EVIDENCE-REGISTER.md) · [Sources](SOURCES.md)
 
-**33 credited issue reports** · **5 hardening contributions** · **10 accepted Reporter credits** · **6 CVE cases**
+**35 credited issue reports** · **8 hardening contributions** · **12 accepted Reporter credits** · **6 CVE cases**
 
-Upstream projects publicly credited **38 contributions**. Each counts once in the chart. Ten GitHub advisories cover 16 of the reports. CVE records also cite [three of my public Gists][gists].
+Upstream projects publicly credited **43 contributions**. Each counts once in the chart. Twelve GitHub advisories cover 18 of the reports. CVE records also cite [three of my public Gists][gists].
 
-![38 credits by primary source. Advisories 16, release notes or changelogs 7, pull requests 3, commits 12. The 33 reports cover injection and escaping 13, destinations and trust 7, access control and CSRF 5, availability 5, and paths 3. Five hardening contributions are counted separately.](assets/contributions.en.svg)
+![43 credits by primary source. Advisories 18, release notes or changelogs 8, pull requests 5, commits 12. The 35 reports cover injection and escaping 14, destinations and trust 7, access control and CSRF 5, availability 5, and paths 4. Eight hardening contributions are counted separately.](assets/contributions.en.svg)
 
 [Counting rules](EVIDENCE-REGISTER.md#counts) · [Other reports](#reports) · [Hardening](#hardening) · [CVE reports](#cases)
 
@@ -15,6 +15,8 @@ Upstream projects publicly credited **38 contributions**. Each counts once in th
 | Project | Advisory | Summary | Severity | Issues |
 | --- | --- | --- | --- | ---: |
 | HTTP.rb | [GHSA-8wcq-jcmr-x237][httpHigh] | Credential leaks, CRLF injection and cache confusion | High | 4 |
+| Roo | [GHSA-xjmc-gr5x-4gr7][rooZip] | Path traversal when opening ZIP-packed spreadsheets | Moderate 6.5 | 1 |
+| Roo | [GHSA-fqgg-3rpf-g2rj][rooYaml] | YAML injection in `to_yaml` output | Moderate 4.8 | 1 |
 | SimpleCov | [GHSA-22cm-mw22-5p4v][covXss] | Stored XSS in HTML coverage reports | Moderate | 1 |
 | Thredded | [GHSA-965v-qm8r-37w3][threddedPosts] | Unauthenticated access to read, edit or delete private posts after author deletion | Moderate 4.8 | 1 |
 | Thredded | [GHSA-pcm6-95r6-wg8g][threddedFlags] | Registered users can lock or pin topics without moderator privileges | Moderate 4.3 | 1 |
@@ -25,9 +27,9 @@ Upstream projects publicly credited **38 contributions**. Each counts once in th
 | Upright | [GHSA-q3r2-rf24-9rj7][report90] | CSRF in monitoring proxies | Low | 1 |
 | Upright | [GHSA-28vc-xxc6-jprh][report93] | Login CSRF | Low | 1 |
 
-![Severity by record type. Reporter advisories — 1 high, 3 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
+![Severity by record type. Reporter advisories — 1 high, 5 moderate, 6 low. CVE cases — 4 high, 0 moderate, 2 low.](assets/cve-overview.en.svg)
 
-Each HTTP.rb advisory covers four issues. The left chart counts advisories by maintainer severity. The right chart counts distinct CVE IDs. Only the two Upright advisories list CVE IDs as of December 31, 2026.
+Each HTTP.rb advisory covers four issues. The left chart counts advisories by maintainer severity. The right chart counts distinct CVE IDs. Only the two Upright advisories list CVE IDs as of January 1, 2027.
 
 <a name="reports"></a>
 
@@ -52,14 +54,16 @@ I submitted some reports under my nickname, **Yanxiang Ma (燕相马)**. The [Si
 
 <a name="hardening"></a>
 
-## 5 security hardening contributions
+## 8 security hardening contributions
 
 | Project | Upstream change | Credited as | Count |
 | --- | --- | --- | ---: |
 | Sequel | SQL quoting for [H2 transaction IDs][seqH2], [SQL Anywhere table names][seqSA], [MySQL stored procedure names][seqProc] and [prepared statement names][seqPrep] | Yankun Zhang | 4 |
 | CarrierWave | [PR #2838][cwPR] restricts metadata filenames to the storage directory. The [merge commit][cwCommit] counts with the PR as one change. | Yankun Zhang | 1 |
+| Hashie | [Cycle handling in recursive lookups][hashLocate] and [consistent key checks after transformation][hashKeys] | @Zykis1024 | 2 |
+| SmarterCSV | The [1.19.1 changelog][csvOptions] credits improvements to validation of invalid option values. | 张延坤 (Yankun Zhang, @Zykis1024) | 1 |
 
-The maintainers described these changes as hardening or explicitly ruled out a standalone security issue. I reported the issues and upstream implemented the fixes. These five entries are excluded from report, advisory and CVE totals.
+These eight entries cover changes described as hardening or credited only as robustness improvements. I reported the issues and upstream implemented the fixes. I count these separately from issue reports, advisories and CVEs.
 
 <a name="cases"></a>
 
@@ -130,7 +134,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Sep 8 and 18 | RubyLLM shipped its three Aug 17 fixes in [2.0.0.rc1][rc] and then in the [stable 2.0.0 release][stable]. |
 | Sep 29 and Oct 2 | The CVE Program published [67987][cve87] and [67993][cve93] on Sep 29 and [67989][cve89] on Oct 2. |
 | Oct 6 | Upright published the [proxy advisory][report90] and the [sign-in advisory][report93]. |
-| Dec 20 | Fastlane merged [#30909][fastPR] and Hashie merged [#688][hashPR]. Both credit @Zykis1024. |
+| Dec 20 | Fastlane merged [#30909][fastPR] and Hashie merged [#688][hashPR], [#689][hashLocate] and [#690][hashKeys]. All four credit @Zykis1024. |
 | Dec 22 | HTTP.rb published a [high-severity advisory][httpHigh] and a [low-severity advisory][httpLow]. SimpleCov published advisories on [stored XSS][covXss], [workflow command injection][covCmd] and [path traversal][covPath]. |
 | Dec 23 | Bridgetown thanked Yanxiang Ma (@Zykis1024) for the disclosure in [PR #1140][bridgePR] and listed the account in the [2.2.3 release notes][bridgeRel]. |
 | Dec 25 | parallel_tests published an [advisory on Ruby code injection via test file names][parallelTests]. Versions through 5.9.0 are affected. The fix is available in 5.10.0 and later. |
@@ -138,6 +142,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
 | Dec 29 | [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
 | Dec 30 | md2key added individual credits for both reports to the [0.10.3 changelog][md2keyLog]. |
+| Dec 31 | Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -201,6 +206,11 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [simplecov133]: https://github.com/simplecov-ruby/simplecov/releases/tag/v1.3.3
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
+[rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[rooYaml]: https://github.com/roo-rb/roo/security/advisories/GHSA-fqgg-3rpf-g2rj
+[hashLocate]: https://github.com/hashie/hashie/pull/689
+[hashKeys]: https://github.com/hashie/hashie/pull/690
+[csvOptions]: https://github.com/tilo/smarter_csv/blob/caab8c26f518d3e14aa249e6b7347396ce2bde4a/CHANGELOG.md#L13
 [bridgePR]: https://github.com/bridgetownrb/bridgetown/pull/1140
 [bridgeRel]: https://github.com/bridgetownrb/bridgetown/releases/tag/v2.2.3
 [binLog]: https://github.com/dmendel/bindata/blob/0bd6aa10d087190b02e6db38687ae07439ede228/ChangeLog.rdoc#L5
