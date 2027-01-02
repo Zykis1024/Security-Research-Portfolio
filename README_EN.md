@@ -54,7 +54,7 @@ Each HTTP.rb advisory covers four issues. The left chart counts advisories by ma
 | AnyStyle | Command injection during PDF text extraction in [1.7.0][anyStyle170] | Yanxiang Ma | 1 |
 | md2key | The [0.10.3 changelog][md2keyLog] credits two reports covering command injection in code block language tags and unsafe YAML configuration loading on older Ruby versions. | 张延坤 (Yankun Zhang, @Zykis1024) | 2 |
 
-An Asciidoctor Diagram project member credited each report in a separate public issue. All five were open on Jan 1, 2027. See the [credit and proposed changes](EVIDENCE-REGISTER.md#diagram).
+Asciidoctor Diagram credited each report in [five separate issues](EVIDENCE-REGISTER.md#diagram). The [3.3.0 release notes][diagram330] list two fixes (#523 and #525) and two new warnings (#521 and #522). They do not mention #524.
 
 I submitted some reports under my nickname, **Yanxiang Ma (燕相马)**. The [SimpleCov release notes][simplecov133] link that name to @Zykis1024. Two other Thredded reports already appear in the advisory table. These counts reflect public acknowledgements. Projects may differ in whether they consider a report a distinct vulnerability or assign a CVE.
 
@@ -148,7 +148,7 @@ For both cases, I contributed to the original research, technical analysis, veri
 | Dec 27 | [Gollum 6.1.1][gollum611] credited the Overview and RSS reports in its Security section. |
 | Dec 29 | HTMLProofer thanked Yanxiang Ma in its [security advisory][htmlProofer]. [Fastlane 2.243.1][fastRel] included [#30909][fastPR]. CarrierWave merged the hardening change in [#2838][cwPR]. |
 | Dec 30 | md2key added individual credits for both reports to the [0.10.3 changelog][md2keyLog]. |
-| Dec 31 | Asciidoctor Diagram published [five reports and proposed changes](SOURCES.md#diagram). Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
+| Dec 31 | Asciidoctor Diagram published [five reports](SOURCES.md#diagram) and documented changes for four of them in [3.3.0][diagram330]. Roo published advisories on [path traversal][rooZip] and [YAML injection][rooYaml]. SmarterCSV credited option validation improvements in its [1.19.1 changelog][csvOptions]. |
 
 Both Upright acceptance events display `Oct 7` in the screenshots. The [evidence register](EVIDENCE-REGISTER.md) records them separately because the interface does not specify a year or time zone.
 
@@ -213,6 +213,7 @@ Third-party quotations, code excerpts and linked materials retain their respecti
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram330]: https://github.com/asciidoctor/asciidoctor-diagram/releases/tag/v3.3.0
 [diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
 [diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
 [diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523

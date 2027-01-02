@@ -107,15 +107,15 @@ Hashie 的 #689、#690 和 SmarterCSV 的选项校验按公开改动内容保守
 
 2026-12-31，项目成员 @pepijnve 在五个 Issue 的 Reported by 一栏均列出 **张延坤（Yankun Zhang，@Zykis1024）**。每项对应一项独立的改进计划。#521 与 #522 共享配置读取逻辑，分别涉及本地工具路径和远程渲染地址。按两个不同的配置问题计数。
 
-| 上游记录 | 维护者说明的范围及拟议改动 | 作品集分类 |
+| 上游记录 | [3.3.0 发行说明][diagram330]中的处理情况 | 作品集分类 |
 | --- | --- | --- |
-| [#521][diagram521] | SERVER 及更严格模式下，拟仅接受 API 或命令行指定的工具路径。 | 路径遍历与文件安全 |
-| [#522][diagram522] | 同一模式限制下，拟由 API 或命令行指定渲染服务器地址。 | SSRF、重定向与信任边界 |
-| [#523][diagram523] | 拟限制 Sinatra 示例服务接收及解压后的图表源数据大小。仅涉及主动挂载该服务的应用。 | 拒绝服务（DoS）与可用性 |
-| [#524][diagram524] | 拟按安全模式过滤 SVG 脚本等活动内容。SAFE 和 SERVER 模式对交互式嵌入保留例外。 | 跨站脚本（XSS） |
-| [#525][diagram525] | 拟拒绝发往 Java 渲染服务的请求头值中的换行符。上游将范围限定在 API 传入的值。 | 其他注入 |
+| [#521][diagram521] | 工具路径来自 API 或命令行以外的渠道时，SERVER 及更严格模式会发出警告。 | 路径遍历与文件安全 |
+| [#522][diagram522] | 同一模式下，渲染服务器地址来自 API 或命令行以外的渠道时会发出警告。 | SSRF、重定向与信任边界 |
+| [#523][diagram523] | 上游列为修复。示例 HTTP 服务接收的图表源数据上限为 1 MiB。 | 拒绝服务（DoS）与可用性 |
+| [#524][diagram524] | Issue 提出按安全模式过滤 SVG 脚本等活动内容。发行说明未提及此项。 | 跨站脚本（XSS） |
+| [#525][diagram525] | 上游列为修复。发往 Java 渲染服务的请求头不再接受含换行符的属性值。 | 其他注入 |
 
-截至 2027-01-01，五项均为 Open。按公开问题报告计入，未据此认定修复、正式发版、独立漏洞、CVE 编号或 GitHub 安全公告角色。后续同一问题若出现其他出处，合并证据并保留原始署名。其他项目的[交叉证据](SOURCES.md#cross-checks)也沿用此规则。
+截至 2027-01-02，五个 Issue 均为 Open。上游计划从 4.0 起忽略 #521、#522 涉及的配置值，3.3.0 只增加警告。修复状态依据上游发行说明，未独立复测。五项均按 Issue 署名各计一次，发行说明仅作[交叉证据](SOURCES.md#cross-checks)。
 
 <a name="issue-types"></a>
 
@@ -304,6 +304,7 @@ RubySec 对三项均标注 `< 0.1.0.pre42` 不受影响，`>= 2.0.0.rc1` 已修�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram330]: https://github.com/asciidoctor/asciidoctor-diagram/releases/tag/v3.3.0
 [diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
 [diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
 [diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523

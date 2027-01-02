@@ -42,6 +42,8 @@
 - [#524 · SVG 脚本处理][diagram524]
 - [#525 · Java 渲染服务请求头校验][diagram525]
 
+[3.3.0 发行说明][diagram330]将 #523、#525 列入 Bugfixes，将 #521、#522 列入 Deprecations。署名依据仍为上面五个 Issue。
+
 ## 版本说明中的公开致谢
 
 | 项目 | 一手来源 | 核对位置 |
@@ -75,7 +77,7 @@
 
 ## 公开致谢的交叉证据
 
-下列九处记录可与已有主证据相互核对，不增加贡献数量。变更日志中标为 Unreleased 的条目仅用于核对改动和署名。
+下列十处记录可与已有主证据相互核对，不增加贡献数量。变更日志中标为 Unreleased 的条目仅用于核对改动和署名。
 
 | 项目 | 补充来源 | 对应关系 |
 | --- | --- | --- |
@@ -84,6 +86,7 @@
 | SmarterCSV | [贡献者名单][csvContrib] | 中英文姓名指向同一 GitHub 账号。贡献内容以[选项校验的变更记录][csvOptions]为准。 |
 | Hashie | [变更日志][hashLog] | #688、#689、#690 对应已登记的一项问题报告和两项加固，保留上游共同署名。 |
 | Bridgetown | [变更日志][bridgeLog] | #1140 同时列出项目成员与报告者，具体分工见 [PR 正文][bridgePR]。 |
+| Asciidoctor Diagram | [3.3.0 发行说明][diagram330] | [五项报告](#diagram)中，#523、#525 列为修复，#521、#522 仅增加警告。 |
 
 ## CVE、公告与个人原文
 
@@ -233,6 +236,7 @@
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram330]: https://github.com/asciidoctor/asciidoctor-diagram/releases/tag/v3.3.0
 [diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
 [diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
 [diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523

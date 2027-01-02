@@ -54,7 +54,7 @@ HTTP.rb 的两份公告各列 4 个问题。上方左图按公告计数，采用
 | AnyStyle | [1.7.0][anyStyle170] 中 PDF 文本提取过程的命令注入 | Yanxiang Ma | 1 |
 | md2key | [0.10.3 变更日志][md2keyLog] 分别致谢代码块语言标记的命令注入和旧版 Ruby 上的 YAML 配置加载问题 | 张延坤（Yankun Zhang，@Zykis1024） | 2 |
 
-Asciidoctor Diagram 项目成员在 5 个公开 Issue 中逐项致谢。截至 2027-01-01，五项均为 Open，计入问题报告。详见[署名与修复计划](EVIDENCE-REGISTER.md#diagram)。
+Asciidoctor Diagram 在 [5 个 Issue](EVIDENCE-REGISTER.md#diagram) 中逐项致谢。[3.3.0 发行说明][diagram330]列出两项修复（#523、#525）和两项新增警告（#521、#522），未提及 #524。
 
 部分报告使用我的昵称 **燕相马（Yanxiang Ma）**。[SimpleCov 发布说明][simplecov133]将这个名字与 @Zykis1024 并列。Thredded 另外两项已计入公告表。报告数以公开致谢为依据，不代表各项目都认定了独立漏洞或分配了 CVE。
 
@@ -148,7 +148,7 @@ Asciidoctor Diagram 项目成员在 5 个公开 Issue 中逐项致谢。截至 2
 | 12-27 | [Gollum 6.1.1][gollum611] 在安全修复部分为 Overview 和 RSS 两项报告署名。 |
 | 12-29 | HTMLProofer 在[安全公告][htmlProofer]中致谢 Yanxiang Ma。[Fastlane 2.243.1][fastRel] 收录 [#30909][fastPR]。CarrierWave 合并加固改动 [#2838][cwPR]。 |
 | 12-30 | md2key 在 [0.10.3 变更日志][md2keyLog]中为两项报告分别补充署名。 |
-| 12-31 | Asciidoctor Diagram 公开[五项报告及改进计划](SOURCES.md#diagram)。Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
+| 12-31 | Asciidoctor Diagram 公开[五项报告](SOURCES.md#diagram)，并在 [3.3.0][diagram330] 中记录其中四项的处理进展。Roo 发布[路径遍历][rooZip]与 [YAML 注入][rooYaml]两份公告。SmarterCSV 在 [1.19.1 变更日志][csvOptions]中致谢选项校验改进。 |
 
 两项 Upright 署名的接受事件在截图中均显示为 `Oct 7`。界面未明确年份和时区，单独记入[证据登记表](EVIDENCE-REGISTER.md)。
 
@@ -211,6 +211,7 @@ Yankun Zhang（@Zykis1024）的原创正文和自制图示采用 [知识共享�
 [fastPR]: https://github.com/fastlane/fastlane/pull/30909
 [hashPR]: https://github.com/hashie/hashie/pull/688
 [rooZip]: https://github.com/roo-rb/roo/security/advisories/GHSA-xjmc-gr5x-4gr7
+[diagram330]: https://github.com/asciidoctor/asciidoctor-diagram/releases/tag/v3.3.0
 [diagram521]: https://github.com/asciidoctor/asciidoctor-diagram/issues/521
 [diagram522]: https://github.com/asciidoctor/asciidoctor-diagram/issues/522
 [diagram523]: https://github.com/asciidoctor/asciidoctor-diagram/issues/523
